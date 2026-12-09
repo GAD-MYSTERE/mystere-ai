@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MystÃ¨re AI</title>
+<title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mystère AI">
@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MystÃ¨re AI">
+<meta name="apple-mobile-web-app-title" content="Mystère AI">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADABAMAAACg8nE0AAAAGFBMVEUP0L0PzbsJWFoHPUMNppsFEyALgXsP1MCOiQmBAAADd0lEQVR42u2ZPW/bMBCGySKAV1IeuspN8wPcuLsAwfAuS5k9tM3q/z9Vsi3yPmTY1FFoh3uHIDApPuK9vBMpGaNSqVQqlUqlUqlUKpVKpVL9B7Ie6XEPlwgo3qF+TFz+gnq8V4mAukOauHyNe3zKABvS3Mdsj3scrAjQMoB9IwCfMryjAWgY4AV36E5JAO/JDI4VBRQigHE1vf5BDHuAT0LQ67e0A7Gg9yBtChTQnnG7/UkBslXUNQ63U4+7Q9r4DEBTrcgOKHH7Pjtgh9vfsgM+sAXUY2kt6lPtK2z+Qpu7KrFgM0AfA7DQ16w5sVRMjLAxcaWv9kKA9XwGLZgBLaXJAF6LcEFlaZZhFfUun0NrsQQA5nK9CAAUVG6BPA/iY3PFS2m6yVOAWFAnPJYAwu0GEwrWlPrQR4DX8Z9ybNyzpqFUJI0P8+APdTmk2bGGM0jbt4BLf42BGF0OpfRjPRsAQ3QKN3xzOZTSHQCkmewg4DOE/OZyGLas5wLwDMKi2QxT8LGUVjBEaeMjQFj2l72L9WPIGuiUBBASt+mz2NjIM5kAofRcXQ4eb5FTKaNbiwAxEhVin0wmky24ZxtLab/jzgUAUbcGOII8EABibRgKKqDB/V1iLcKAMNBwDolZQWYwv1TA3AV3XaGKJQNAl8GadZlMBvWzteHf3uPVXADJAxOXZuNjKcW3IcpkEPgDtCMjICydEnicEXAOi38XU8I6mAeJ+yJHZhDTd/y1tfg2BOeDAWB+d0RbApAtU8s3YpcBswH4fvpYZZ0B3y02lvQSLlN2pmlzA+jJe2NyA8ip8ECpgvPBFYBPxrdNXkaTydn+eiKcX64tB2CXdwyQ+Ez2DIBdLi8/rVCpEIYIp1rFeskemUPQYKo1XgxYE4BHR8vWenYbwhB5dDjeDgD8PBC8qzhxZsl/EmcydDm8B84LiC43ZhFATLV2ope4FhmQapupXuJEA0v3sATAxYJ6dG7CAynAx4IaX66BPJDXot7l1+sHp+9TvaS16DoL8sls/vnAs1o0KcEDx9f3APC74OzzwXQtMpeldPvDPUga/x4gUpYEAC0LEJ0PzNIzSAecnh15NsD3IVsWYOZ+anwasGyIxOX6ISBpePdcomV661je7yVItOJbUCXt9U/lMvebrcTP4SqVSqVSqVQqlUqlUqlUKpXqnv4CmxX5yyumEQ8AAAAASUVORK5CYII=">
@@ -112,7 +112,7 @@
   .msg img.shot{display:block;max-width:210px;max-height:250px;border-radius:12px;margin-bottom:6px}
   @keyframes pulse{50%{opacity:.65}}
 
-  /* ---------- Panneau rÃ©glages ---------- */
+  /* ---------- Panneau réglages ---------- */
   #sheet{position:absolute;inset:0;background:rgba(4,8,16,.72);display:flex;align-items:flex-end;z-index:20}
   #sheet .box{width:100%;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg2);border-radius:22px 22px 0 0;padding:20px 18px 26px;border-top:1px solid var(--line)}
   #sheet h3{margin:0 0 4px;font-size:17px}
@@ -123,27 +123,27 @@
 <body>
 <div class="app">
 
-  <!-- ====== ÃCRAN D'INSCRIPTION ====== -->
+  <!-- ====== ÉCRAN D'INSCRIPTION ====== -->
   <section id="signup">
-    <div class="brand"><div class="logo">M</div><h1>MystÃ¨re AI</h1></div>
-    <p class="sub">Ton assistant personnel. Il donne des conseils dans tous les domaines, et il peut te rÃ©pondre Ã  voix haute.</p>
+    <div class="brand"><div class="logo">M</div><h1>Mystère AI</h1></div>
+    <p class="sub">Ton assistant personnel. Il donne des conseils dans tous les domaines, et il peut te répondre à voix haute.</p>
 
     <div class="avatar-pick">
       <img id="preview" class="hidden" alt="">
-      <div id="ph" class="ph">ð¤</div>
-      <div class="cam" id="camBtn">ð·</div>
+      <div id="ph" class="ph">👤</div>
+      <div class="cam" id="camBtn">📷</div>
       <input id="photo" type="file" accept="image/*" class="hidden">
     </div>
     <p class="hint">Ajoute une photo de profil (optionnel)</p>
 
     <div class="row">
       <div>
-        <label for="prenom">PrÃ©nom</label>
+        <label for="prenom">Prénom</label>
         <input id="prenom" autocomplete="given-name" placeholder="Gad">
       </div>
       <div>
         <label for="nom">Nom</label>
-        <input id="nom" autocomplete="family-name" placeholder="MystÃ¨re">
+        <input id="nom" autocomplete="family-name" placeholder="Mystère">
       </div>
     </div>
 
@@ -151,65 +151,65 @@
     <input id="pseudo" placeholder="ggd_mystere" autocapitalize="none">
 
     <button class="btn" id="startBtn">Commencer</button>
-    <p class="tiny">Tes informations restent sur cet appareil. Rien n'est envoyÃ© sans ton accord.</p>
+    <p class="tiny">Tes informations restent sur cet appareil. Rien n'est envoyé sans ton accord.</p>
   </section>
 
-  <!-- ====== ÃCRAN DE DISCUSSION ====== -->
+  <!-- ====== ÉCRAN DE DISCUSSION ====== -->
   <section id="chat" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0">
     <header>
       <img id="hAvatar" alt="">
-      <div class="who"><b id="hPseudo">MystÃ¨re AI</b><span id="hState">en ligne</span></div>
-      <button class="icon-btn on" id="voiceBtn" title="Voix">ð</button>
-      <button class="icon-btn" id="cfgBtn" title="RÃ©glages">âï¸</button>
+      <div class="who"><b id="hPseudo">Mystère AI</b><span id="hState">en ligne</span></div>
+      <button class="icon-btn on" id="voiceBtn" title="Voix">🔊</button>
+      <button class="icon-btn" id="cfgBtn" title="Réglages">⚙️</button>
     </header>
     <div id="log"></div>
     <div class="composer">
-      <button class="mic" id="plusBtn" title="Envoyer une photo">ï¼</button>
-      <button class="mic" id="micBtn" title="Parler">ð¤</button>
-      <textarea id="input" rows="1" placeholder="Ãcris ou parle Ã  MystÃ¨re AIâ¦"></textarea>
-      <button class="send" id="sendBtn">â¤</button>
+      <button class="mic" id="plusBtn" title="Envoyer une photo">＋</button>
+      <button class="mic" id="micBtn" title="Parler">🎤</button>
+      <textarea id="input" rows="1" placeholder="Écris ou parle à Mystère AI…"></textarea>
+      <button class="send" id="sendBtn">➤</button>
     </div>
     <div id="attMenu" class="att-sheet hidden">
-      <button id="attCam">ð· Prendre une photo</button>
-      <button id="attGal">ð¼ï¸ Choisir dans la galerie</button>
-      <button id="attFile">ð Envoyer un fichier</button>
+      <button id="attCam">📷 Prendre une photo</button>
+      <button id="attGal">🖼️ Choisir dans la galerie</button>
+      <button id="attFile">📎 Envoyer un fichier</button>
     </div>
     <input id="camInput" type="file" accept="image/*" capture="environment" style="display:none">
     <input id="galInput" type="file" accept="image/*" style="display:none">
     <input id="fileInput" type="file" accept="image/*" style="display:none">
   </section>
 
-  <!-- ====== RÃGLAGES ====== -->
+  <!-- ====== RÉGLAGES ====== -->
   <div id="sheet" class="hidden">
     <div class="box">
-      <h3>Connexion Ã  l'IA</h3>
-      <p id="cfgState">Mode dÃ©mo : sans clÃ©, MystÃ¨re AI rÃ©pond avec des rÃ©ponses locales limitÃ©es.</p>
+      <h3>Connexion à l'IA</h3>
+      <p id="cfgState">Mode démo : sans clé, Mystère AI répond avec des réponses locales limitées.</p>
       <label for="provider">Fournisseur</label>
       <select id="provider">
-        <option value="gemini">Google Gemini â gratuit</option>
-        <option value="openai">OpenAI â payant</option>
+        <option value="gemini">Google Gemini — gratuit</option>
+        <option value="openai">OpenAI — payant</option>
       </select>
-      <label for="key">ClÃ© API</label>
-      <input id="key" type="password" placeholder="ClÃ© Google AI Studio ou sk-â¦" autocomplete="off">
-      <label for="model">ModÃ¨le</label>
+      <label for="key">Clé API</label>
+      <input id="key" type="password" placeholder="Clé Google AI Studio ou sk-…" autocomplete="off">
+      <label for="model">Modèle</label>
       <input id="model" placeholder="gemini-flash-latest">
       <label for="voice">Voix de lecture</label>
-      <select id="voice"><option value="">Automatique (franÃ§ais)</option></select>
-      <button class="btn" id="testVoice" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:8px">Ãcouter un essai</button>
-      <label for="ttsMode" style="margin-top:14px">Voix des rÃ©ponses</label>
+      <select id="voice"><option value="">Automatique (français)</option></select>
+      <button class="btn" id="testVoice" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:8px">Écouter un essai</button>
+      <label for="ttsMode" style="margin-top:14px">Voix des réponses</label>
       <select id="ttsMode">
-        <option value="phone">Voix du tÃ©lÃ©phone</option>
+        <option value="phone">Voix du téléphone</option>
         <option value="eleven">Voix Twin (ElevenLabs)</option>
       </select>
       <div id="elBox" class="hidden">
-        <label for="elKey">ClÃ© ElevenLabs</label>
-        <input id="elKey" type="password" placeholder="ClÃ© API ElevenLabs" autocomplete="off">
+        <label for="elKey">Clé ElevenLabs</label>
+        <input id="elKey" type="password" placeholder="Clé API ElevenLabs" autocomplete="off">
         <label for="elVoice">Voix ElevenLabs</label>
-        <select id="elVoice"><option value="">Charger les voixâ¦</option></select>
+        <select id="elVoice"><option value="">Charger les voix…</option></select>
         <button class="btn" id="elTest" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:8px">Tester cette voix</button>
-        <p class="tiny" style="text-align:left">ClÃ© gratuite sur elevenlabs.io, rubrique API Keys. Le quota gratuit couvre environ dix minutes de parole par mois.</p>
+        <p class="tiny" style="text-align:left">Clé gratuite sur elevenlabs.io, rubrique API Keys. Le quota gratuit couvre environ dix minutes de parole par mois.</p>
       </div>
-      <p class="tiny" style="text-align:left;margin-top:12px">ClÃ© gratuite sur <b>aistudio.google.com/apikey</b> : un compte Google suffit, aucune carte bancaire.</p>
+      <p class="tiny" style="text-align:left;margin-top:12px">Clé gratuite sur <b>aistudio.google.com/apikey</b> : un compte Google suffit, aucune carte bancaire.</p>
       <button class="btn" id="saveCfg">Enregistrer</button>
       <button class="btn" id="closeCfg" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Fermer</button>
     </div>
@@ -223,27 +223,27 @@
   var P = {};
   var S = {};
   var MSGS = [];
-  var speaking = true;   // voix activÃ©e par dÃ©faut
+  var speaking = true;   // voix activée par défaut
   var busy = false;
 
   var SYSTEM = [
-    "Tu es MystÃ¨re AI, un assistant personnel francophone, chaleureux, direct et concret.",
-    "Tu donnes des conseils dans tous les domaines : Ã©tudes, travail, argent, relations, santÃ©, cuisine, code, dÃ©marches, spiritualitÃ©, vie quotidienne.",
-    "RÃ¨gles :",
-    "1. Sur la santÃ© ou le droit, tu expliques et tu orientes, mais tu ne poses jamais de diagnostic, tu ne prescris aucun mÃ©dicament et tu ne tranches pas une situation juridique Ã  la place de la personne : tu conseilles de consulter un professionnel.",
-    "2. Tu refuses clairement ce qui est illÃ©gal, dangereux ou visant Ã  nuire Ã  quelqu'un, sans faire la morale.",
-    "3. Tu rÃ©ponds en franÃ§ais, avec des phrases courtes, 3 Ã  6 phrases maximum sauf demande contraire.",
-    "4. Tu ne prÃ©tends jamais avoir fait une action que tu n'as pas faite : tu n'as ni accÃ¨s aux appels, ni Ã  WhatsApp, ni aux comptes de la personne.",
-    "5. Tu tutoies la personne et tu utilises son prÃ©nom de temps en temps."
+    "Tu es Mystère AI, un assistant personnel francophone, chaleureux, direct et concret.",
+    "Tu donnes des conseils dans tous les domaines : études, travail, argent, relations, santé, cuisine, code, démarches, spiritualité, vie quotidienne.",
+    "Règles :",
+    "1. Sur la santé ou le droit, tu expliques et tu orientes, mais tu ne poses jamais de diagnostic, tu ne prescris aucun médicament et tu ne tranches pas une situation juridique à la place de la personne : tu conseilles de consulter un professionnel.",
+    "2. Tu refuses clairement ce qui est illégal, dangereux ou visant à nuire à quelqu'un, sans faire la morale.",
+    "3. Tu réponds en français, avec des phrases courtes, 3 à 6 phrases maximum sauf demande contraire.",
+    "4. Tu ne prétends jamais avoir fait une action que tu n'as pas faite : tu n'as ni accès aux appels, ni à WhatsApp, ni aux comptes de la personne.",
+    "5. Tu tutoies la personne et tu utilises son prénom de temps en temps."
   ].join("\n");
 
   function systemPrompt(){
     var nom = ((P.prenom || "") + " " + (P.nom || "")).trim();
     var out = [SYSTEM];
-    out.push("Ton crÃ©ateur et visionnaire est Gad MystÃ¨re : c'est lui qui t'a imaginÃ©, fait construire et mis en ligne. Tu le reconnais comme tel avec respect et fiertÃ©, sans flagornerie.");
-    out.push("Si on te demande qui t'a crÃ©Ã©, qui est ton crÃ©ateur ou ton visionnaire, tu rÃ©ponds clairement Gad MystÃ¨re. Tu ne prÃ©tends jamais avoir Ã©tÃ© crÃ©Ã© par Google, OpenAI ou une autre entreprise : eux fournissent seulement le moteur qui te fait parler.");
+    out.push("Ton créateur et visionnaire est Gad Mystère : c'est lui qui t'a imaginé, fait construire et mis en ligne. Tu le reconnais comme tel avec respect et fierté, sans flagornerie.");
+    out.push("Si on te demande qui t'a créé, qui est ton créateur ou ton visionnaire, tu réponds clairement Gad Mystère. Tu ne prétends jamais avoir été créé par Google, OpenAI ou une autre entreprise : eux fournissent seulement le moteur qui te fait parler.");
     if(nom) out.push("Ton interlocuteur actuel est " + nom + (P.pseudo ? " (pseudo " + P.pseudo + ")" : "") + ". Tu le reconnais et tu t'en souviens.");
-    if(MSGS.length) out.push("Vous avez dÃ©jÃ  une conversation ensemble : tiens compte de l'historique ci-dessous et ne redemande pas ce qu'il t'a dÃ©jÃ  dit.");
+    if(MSGS.length) out.push("Vous avez déjà une conversation ensemble : tiens compte de l'historique ci-dessous et ne redemande pas ce qu'il t'a déjà dit.");
     return out.join("\n");
   }
 
@@ -311,11 +311,11 @@
   function openChat(){
     $("signup").classList.add("hidden");
     $("chat").classList.remove("hidden");
-    $("hPseudo").textContent = P.pseudo || "MystÃ¨re AI";
+    $("hPseudo").textContent = P.pseudo || "Mystère AI";
     var av = P.photo || avatarPlaceholder();
     $("hAvatar").src = av;
     if(!MSGS.length){
-      push("ai", "Salut " + (P.prenom || "") + ". Je suis MystÃ¨re AI. Tu peux me parler de tout : Ã©tudes, argent, travail, santÃ©, relations, code. Ãcris-moi ou appuie sur le micro, et je te rÃ©ponds aussi Ã  voix haute si tu laisses le haut-parleur activÃ©.");
+      push("ai", "Salut " + (P.prenom || "") + ". Je suis Mystère AI. Tu peux me parler de tout : études, argent, travail, santé, relations, code. Écris-moi ou appuie sur le micro, et je te réponds aussi à voix haute si tu laisses le haut-parleur activé.");
     } else {
       MSGS.forEach(function(m){ bubble(m.role === "user" ? "me" : "ai", m.content, m.role !== "user"); });
     }
@@ -337,7 +337,7 @@
     d.className = "msg " + cls;
     if(isAi && tag){
       var t = document.createElement("span");
-      t.className = "tag"; t.textContent = "MYSTÃRE AI";
+      t.className = "tag"; t.textContent = "MYSTÈRE AI";
       d.appendChild(t);
     }
     d.appendChild(document.createTextNode(text));
@@ -353,8 +353,8 @@
   }
 
   /* ---------- Voix ---------- */
-  var FEMININE = /(amelie|amÃ©lie|aurelie|aurÃ©lie|claire|julie|lÃ©a|lea|chloe|chloÃ©|sophie|marie|celine|cÃ©line|virginie|audrey|manon|camille|louise|alice|google franÃ§ais|google french)/i;
-  var MASCULINE = /(thomas|paul|daniel|nicolas|benoit|benoÃ®t|olivier|philippe|laurent|male|homme)/i;
+  var FEMININE = /(amelie|amélie|aurelie|aurélie|claire|julie|léa|lea|chloe|chloé|sophie|marie|celine|céline|virginie|audrey|manon|camille|louise|alice|google français|google french)/i;
+  var MASCULINE = /(thomas|paul|daniel|nicolas|benoit|benoît|olivier|philippe|laurent|male|homme)/i;
   function frenchVoices(){
     var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
     return vs.filter(function(v){ return /^fr(-|_)?/i.test(v.lang); });
@@ -373,7 +373,7 @@
     var sel = $("voice"); if(!sel) return;
     var vs = frenchVoices();
     var keep = S.voiceURI || sel.value || "";
-    sel.innerHTML = '<option value="">Automatique (franÃ§ais)</option>';
+    sel.innerHTML = '<option value="">Automatique (français)</option>';
     vs.forEach(function(v){
       var o = document.createElement("option");
       o.value = v.voiceURI || v.name;
@@ -427,8 +427,8 @@
   function loadElevenVoices(){
     var sel = $("elVoice"); if(!sel) return;
     var key = (($("elKey") && $("elKey").value) || S.elKey || "").trim();
-    if(!key){ sel.innerHTML = "<option value=\"\">Colle d'abord ta clÃ© ElevenLabs<\/option>"; return; }
-    sel.innerHTML = "<option value=\"\">Chargementâ¦<\/option>";
+    if(!key){ sel.innerHTML = "<option value=\"\">Colle d'abord ta clé ElevenLabs<\/option>"; return; }
+    sel.innerHTML = "<option value=\"\">Chargement…<\/option>";
     fetch("https://api.elevenlabs.io/v1/voices", { headers: { "xi-api-key": key } })
       .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(j){
@@ -438,7 +438,7 @@
         vs.forEach(function(v){
           var o = document.createElement("option");
           o.value = v.voice_id;
-          o.textContent = v.name + (v.labels && v.labels.language ? " â " + v.labels.language : "");
+          o.textContent = v.name + (v.labels && v.labels.language ? " — " + v.labels.language : "");
           sel.appendChild(o);
         });
         if(S.elVoice) sel.value = S.elVoice;
@@ -451,12 +451,12 @@
   $("voiceBtn").addEventListener("click", function(){
     speaking = !speaking;
     this.classList.toggle("on", speaking);
-    this.textContent = speaking ? "ð" : "ð";
+    this.textContent = speaking ? "🔊" : "🔇";
     if(!speaking && window.speechSynthesis) window.speechSynthesis.cancel();
     if(!speaking && elAudio){ elAudio.pause(); elAudio = null; }
   });
 
-  /* ---------- DictÃ©e ---------- */
+  /* ---------- Dictée ---------- */
   var rec = null, listening = false;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   /* ---------- Photos ---------- */
@@ -476,12 +476,12 @@
     MSGS.push({ role: "user", content: caption || "[photo]", image: dataUrl, at: Date.now() });
     save();
     bubblePhoto(dataUrl, caption);
-    reply(caption || "DÃ©cris cette photo et dis-moi ce que tu en penses.");
+    reply(caption || "Décris cette photo et dis-moi ce que tu en penses.");
   }
   function handlePhoto(file){
     if(!file) return;
     if(!/^image\//.test(file.type)){ alert("Choisis une image (photo)."); return; }
-    $("hState").textContent = "photoâ¦";
+    $("hState").textContent = "photo…";
     var fr = new FileReader();
     fr.onload = function(e){
       var im = new Image();
@@ -511,7 +511,7 @@
   });
 
   $("micBtn").addEventListener("click", function(){
-    if(!SR){ alert("La dictÃ©e vocale n'est pas disponible sur ce navigateur. Tu peux quand mÃªme Ã©couter les rÃ©ponses, et Ã©crire ta question."); return; }
+    if(!SR){ alert("La dictée vocale n'est pas disponible sur ce navigateur. Tu peux quand même écouter les réponses, et écrire ta question."); return; }
     if(listening){ rec.stop(); return; }
     rec = new SR();
     rec.lang = "fr-FR"; rec.interimResults = true; rec.continuous = false;
@@ -548,12 +548,12 @@
     reply(txt);
   }
 
-  /* ---------- RÃ©ponse ---------- */
+  /* ---------- Réponse ---------- */
   function reply(userText){
     busy = true;
-    $("hState").textContent = "Ã©critâ¦";
+    $("hState").textContent = "écrit…";
     var dots = document.createElement("div");
-    dots.className = "dots"; dots.textContent = "â¢â¢â¢";
+    dots.className = "dots"; dots.textContent = "•••";
     $("log").appendChild(dots);
     $("log").scrollTop = $("log").scrollHeight;
 
@@ -568,7 +568,7 @@
       push("ai", out);
     };
     watchdog = setTimeout(function(){
-      done("La rÃ©ponse n'arrive pas : le rÃ©seau ou le service est trop lent. RÃ©essaie dans un instant.");
+      done("La réponse n'arrive pas : le réseau ou le service est trop lent. Réessaie dans un instant.");
     }, 45000);
 
     if(!S.key){ setTimeout(function(){ done(localAnswer(userText)); }, 550); return; }
@@ -591,7 +591,7 @@
         return r.json();
       }).then(function(j){
         var out = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-        if(!out) throw new Error("rÃ©ponse vide");
+        if(!out) throw new Error("réponse vide");
         return out.trim();
       });
     } else {
@@ -602,7 +602,7 @@
           if(mm) parts.push({ inline_data: { mime_type: mm[1], data: mm[2] } });
         }
         var txt = m.content || "";
-        if(m.image && (!txt || txt === "[photo]")) txt = "DÃ©cris cette image en dÃ©tail et dis-moi ce que tu en penses.";
+        if(m.image && (!txt || txt === "[photo]")) txt = "Décris cette image en détail et dis-moi ce que tu en penses.";
         parts.push({ text: txt });
         return { role: (m.role === "user" ? "user" : "model"), parts: parts };
       });
@@ -631,7 +631,7 @@
             var w = g && g.web;
             if(w && w.uri && src.indexOf(w.uri) < 0) src.push(w.uri);
           });
-          if(src.length) out += "\n\nSources : " + src.slice(0, 3).join(" Â· ");
+          if(src.length) out += "\n\nSources : " + src.slice(0, 3).join(" · ");
         }catch(_){}
         return out;
       };
@@ -700,7 +700,7 @@
         candidates = candidates.filter(function(n){ if(!n || seen[n]) return false; seen[n] = 1; return true; });
         var lastErr = null;
         var step = function(k){
-          if(k >= candidates.length) throw (lastErr || new Error("aucun modÃ¨le disponible"));
+          if(k >= candidates.length) throw (lastErr || new Error("aucun modèle disponible"));
           return attempt(candidates[k], true).catch(function(e){
             lastErr = e;
             var msg = (e && e.message) ? String(e.message) : "";
@@ -730,37 +730,37 @@
           .then(function(r){ clearTimeout(pt); if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function(j){
             var out = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-            if(!out) throw new Error("rÃ©ponse vide");
+            if(!out) throw new Error("réponse vide");
             done(String(out).trim());
           })
           .catch(function(){
             clearTimeout(pt);
-            done("Google ne rÃ©pond pas depuis ton rÃ©seau, et le moteur de secours n'a pas abouti. RÃ©essaie dans un instant.");
+            done("Google ne répond pas depuis ton réseau, et le moteur de secours n'a pas abouti. Réessaie dans un instant.");
           });
         return;
       }
-      done("Je n'arrive pas Ã  joindre l'IA (" + m.slice(0, 220) + "). RÃ©essaie dans un instant.");
+      done("Je n'arrive pas à joindre l'IA (" + m.slice(0, 220) + "). Réessaie dans un instant.");
     });
   }
 
-  /* ---------- Mode dÃ©mo ---------- */
+  /* ---------- Mode démo ---------- */
   function localAnswer(q){
     var s = q.toLowerCase();
-    var head = "Mode dÃ©mo, sans clÃ© API : je rÃ©ponds de faÃ§on limitÃ©e.\n\n";
-    if(/sant|malade|douleur|fievre|fiÃ¨vre|medic|mÃ©dic/.test(s))
-      return head + "Pour un problÃ¨me de santÃ©, je ne peux pas poser de diagnostic ni donner de mÃ©dicament. DÃ©cris-moi ce que tu ressens, et si Ã§a dure ou s'aggrave, va voir un mÃ©decin. En attendant : repos, eau, et surveille la fiÃ¨vre.";
-    if(/argent|budget|econom|Ã©cono|salaire|dette/.test(s))
-      return head + "RÃ¨gle simple : note tes entrÃ©es et tes sorties sur un mois, sÃ©pare l'essentiel du reste, et garde 10 % de cÃ´tÃ© avant toute dÃ©pense de confort. Dis-moi tes revenus et tes charges, je te fais un budget chiffrÃ©.";
-    if(/etude|Ã©tude|ecole|Ã©cole|examen|concours/.test(s))
-      return head + "MÃ©thode qui marche : dÃ©coupe le programme en sÃ©ances de 45 minutes, rÃ©vise activement en te testant au lieu de relire, et refais les anciens sujets en conditions rÃ©elles.";
+    var head = "Mode démo, sans clé API : je réponds de façon limitée.\n\n";
+    if(/sant|malade|douleur|fievre|fièvre|medic|médic/.test(s))
+      return head + "Pour un problème de santé, je ne peux pas poser de diagnostic ni donner de médicament. Décris-moi ce que tu ressens, et si ça dure ou s'aggrave, va voir un médecin. En attendant : repos, eau, et surveille la fièvre.";
+    if(/argent|budget|econom|écono|salaire|dette/.test(s))
+      return head + "Règle simple : note tes entrées et tes sorties sur un mois, sépare l'essentiel du reste, et garde 10 % de côté avant toute dépense de confort. Dis-moi tes revenus et tes charges, je te fais un budget chiffré.";
+    if(/etude|étude|ecole|école|examen|concours/.test(s))
+      return head + "Méthode qui marche : découpe le programme en séances de 45 minutes, révise activement en te testant au lieu de relire, et refais les anciens sujets en conditions réelles.";
     if(/travail|emploi|boulot|cv|entretien/.test(s))
-      return head + "Pour un entretien : prÃ©pare trois exemples concrets de ce que tu as rÃ©ussi, une question sur le poste, et une sur l'Ã©quipe. Et arrive avec une idÃ©e de ce que tu apporterais dÃ¨s le premier mois.";
+      return head + "Pour un entretien : prépare trois exemples concrets de ce que tu as réussi, une question sur le poste, et une sur l'équipe. Et arrive avec une idée de ce que tu apporterais dès le premier mois.";
     if(/code|program|python|javascript|html/.test(s))
-      return head + "Pour dÃ©marrer en code : choisis un seul langage, Python ou JavaScript, et construis un petit projet rÃ©el plutÃ´t que d'enchaÃ®ner les tutoriels. Dis-moi ce que tu veux construire, je te donne le plan.";
-    return head + "J'ai bien reÃ§u ta question. En mode dÃ©mo je ne peux pas donner de rÃ©ponse complÃ¨te : ajoute ta clÃ© API dans les rÃ©glages âï¸ et je te rÃ©pondrai vraiment, dans tous les domaines. En attendant, dis-moi prÃ©cisÃ©ment ce que tu veux obtenir et je t'oriente.";
+      return head + "Pour démarrer en code : choisis un seul langage, Python ou JavaScript, et construis un petit projet réel plutôt que d'enchaîner les tutoriels. Dis-moi ce que tu veux construire, je te donne le plan.";
+    return head + "J'ai bien reçu ta question. En mode démo je ne peux pas donner de réponse complète : ajoute ta clé API dans les réglages ⚙️ et je te répondrai vraiment, dans tous les domaines. En attendant, dis-moi précisément ce que tu veux obtenir et je t'oriente.";
   }
 
-  /* ---------- RÃ©glages ---------- */
+  /* ---------- Réglages ---------- */
   function providerLabel(p){ return p === "openai" ? "OpenAI" : "Google Gemini"; }
 
   $("cfgBtn").addEventListener("click", function(){
@@ -773,15 +773,15 @@
     $("elBox").classList.toggle("hidden", ($("ttsMode").value !== "eleven"));
     if(S.elKey) loadElevenVoices();
     $("cfgState").innerHTML = S.key
-      ? '<span class="ok">ClÃ© enregistrÃ©e (' + providerLabel(S.provider) + ').</span> MystÃ¨re AI rÃ©pond avec l\'IA complÃ¨te.'
-      : 'Mode dÃ©mo : sans clÃ©, MystÃ¨re AI rÃ©pond avec des rÃ©ponses locales limitÃ©es. Choisis Google Gemini pour une clÃ© gratuite.';
+      ? '<span class="ok">Clé enregistrée (' + providerLabel(S.provider) + ').</span> Mystère AI répond avec l\'IA complète.'
+      : 'Mode démo : sans clé, Mystère AI répond avec des réponses locales limitées. Choisis Google Gemini pour une clé gratuite.';
     $("sheet").classList.remove("hidden");
   });
 
   $("provider").addEventListener("change", function(){
     var p = this.value;
     $("model").value = (p === "openai") ? "gpt-4o-mini" : "gemini-flash-latest";
-    $("key").placeholder = (p === "openai") ? "sk-â¦" : "ClÃ© Google AI Studio (AIzaâ¦)";
+    $("key").placeholder = (p === "openai") ? "sk-…" : "Clé Google AI Studio (AIza…)";
   });
 
   $("ttsMode").addEventListener("change", function(){
@@ -803,8 +803,8 @@
     S.elKey = ($("elKey").value || "").trim();
     S.elVoice = $("elVoice").value;
     S.ttsMode = "eleven"; save();
-    if(!S.elKey || !S.elVoice){ alert("Colle ta clÃ© ElevenLabs et choisis une voix."); return; }
-    elevenSpeak("Bonjour " + (P.prenom || "") + ". C'est MystÃ¨re AI. VoilÃ  la voix que tu voulais, la mÃªme que mes notes vocales.");
+    if(!S.elKey || !S.elVoice){ alert("Colle ta clé ElevenLabs et choisis une voix."); return; }
+    elevenSpeak("Bonjour " + (P.prenom || "") + ". C'est Mystère AI. Voilà la voix que tu voulais, la même que mes notes vocales.");
   });
 
   $("closeCfg").addEventListener("click", function(){ $("sheet").classList.add("hidden"); });
@@ -813,7 +813,7 @@
     S.voiceURI = this.value; save();
     try{
       window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance("Bonjour, c'est MystÃ¨re AI. VoilÃ  ma nouvelle voix.");
+      var u = new SpeechSynthesisUtterance("Bonjour, c'est Mystère AI. Voilà ma nouvelle voix.");
       var v = pickVoice(); if(v) u.voice = v;
       u.lang = "fr-FR"; u.rate = 1.0; u.pitch = 1.03;
       window.speechSynthesis.speak(u);
@@ -823,7 +823,7 @@
   $("testVoice").addEventListener("click", function(){
     try{
       window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance("Bonjour " + (P.prenom || "") + ". C'est MystÃ¨re AI, je te lis cette phrase pour que tu entendes ma voix.");
+      var u = new SpeechSynthesisUtterance("Bonjour " + (P.prenom || "") + ". C'est Mystère AI, je te lis cette phrase pour que tu entendes ma voix.");
       var v = pickVoice(); if(v) u.voice = v;
       u.lang = "fr-FR"; u.rate = 1.0; u.pitch = 1.03;
       window.speechSynthesis.speak(u);
@@ -840,11 +840,11 @@
     S.elVoice = $("elVoice").value;
     save();
     $("sheet").classList.add("hidden");
-    $("hState").textContent = S.key ? "IA connectÃ©e" : "en ligne";
-    if(S.key) push("ai", "Connexion faite. Je suis prÃªt, " + (P.prenom || "") + ". Pose-moi ta premiÃ¨re question.");
+    $("hState").textContent = S.key ? "IA connectée" : "en ligne";
+    if(S.key) push("ai", "Connexion faite. Je suis prêt, " + (P.prenom || "") + ". Pose-moi ta première question.");
   });
 
-  /* ---------- DÃ©marrage ---------- */
+  /* ---------- Démarrage ---------- */
   load();
   if(P.prenom){ openChat(); }
   else { $("signup").classList.remove("hidden"); }
@@ -870,7 +870,7 @@ window.addEventListener('appinstalled', function(){
 });
 function installerApp(){
   if (!__deferredPrompt) {
-    alert("Pour installer : menu â® de Chrome, puis Â« Ajouter Ã  l'Ã©cran d'accueil Â».");
+    alert("Pour installer : menu ⋮ de Chrome, puis « Ajouter à l'écran d'accueil ».");
     return;
   }
   __deferredPrompt.prompt();
