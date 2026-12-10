@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-10
+- Accessibilité : le champ de saisie et le bouton d'envoi portent désormais un libellé explicite pour les lecteurs d'écran (« Ton message », « Envoyer le message »). Aucun changement visible à l'écran.
+
 ## 2026-12-09
 - Correction d'un problème d'encodage : les accents et les emoji s'affichaient en caractères doubles (« MystÃ¨re AI », « rÃ©pondre »). 224 séquences réparées : le texte s'affiche désormais correctement, titre et onglet compris.
 
