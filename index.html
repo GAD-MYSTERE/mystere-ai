@@ -131,7 +131,7 @@
     <div class="avatar-pick">
       <img id="preview" class="hidden" alt="">
       <div id="ph" class="ph">👤</div>
-      <div class="cam" id="camBtn">📷</div>
+      <div class="cam" id="camBtn" role="button" tabindex="0" aria-label="Ajouter une photo de profil">📷</div>
       <input id="photo" type="file" accept="image/*" class="hidden">
     </div>
     <p class="hint">Ajoute une photo de profil (optionnel)</p>
@@ -159,13 +159,13 @@
     <header>
       <img id="hAvatar" alt="">
       <div class="who"><b id="hPseudo">Mystère AI</b><span id="hState">en ligne</span></div>
-      <button class="icon-btn on" id="voiceBtn" title="Voix">🔊</button>
-      <button class="icon-btn" id="cfgBtn" title="Réglages">⚙️</button>
+      <button class="icon-btn on" id="voiceBtn" title="Voix" aria-label="Activer ou couper la voix">🔊</button>
+      <button class="icon-btn" id="cfgBtn" title="Réglages" aria-label="Ouvrir les réglages">⚙️</button>
     </header>
     <div id="log"></div>
     <div class="composer">
-      <button class="mic" id="plusBtn" title="Envoyer une photo">＋</button>
-      <button class="mic" id="micBtn" title="Parler">🎤</button>
+      <button class="mic" id="plusBtn" title="Joindre une image" aria-label="Joindre une image">＋</button>
+      <button class="mic" id="micBtn" title="Parler" aria-label="Dicter ton message">🎤</button>
       <textarea id="input" rows="1" aria-label="Ton message" placeholder="Écris ou parle à Mystère AI…"></textarea>
       <button class="send" id="sendBtn" title="Envoyer" aria-label="Envoyer le message">➤</button>
     </div>
@@ -270,6 +270,9 @@
   /* ---------- Photo ---------- */
   var photoData = "";
   $("camBtn").addEventListener("click", function(){ $("photo").click(); });
+  $("camBtn").addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("photo").click(); }
+  });
   $("photo").addEventListener("change", function(ev){
     var f = ev.target.files && ev.target.files[0];
     if(!f) return;
