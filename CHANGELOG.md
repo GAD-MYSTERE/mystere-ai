@@ -1,5 +1,7 @@
 # Journal des modifications
 
+## 2026-12-11
+- Accessibilité : la photo de profil s'ouvre aussi au clavier (Entrée ou Espace), et les boutons en icône (voix, réglages, joindre une image, dicter) ont un libellé explicite pour les lecteurs d'écran. Aucun changement visible à l'écran.
 ## 2026-12-10
 - Accessibilité : le champ de saisie et le bouton d'envoi portent désormais un libellé explicite pour les lecteurs d'écran (« Ton message », « Envoyer le message »). Aucun changement visible à l'écran.
 
