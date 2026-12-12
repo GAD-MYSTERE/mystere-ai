@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-12
+- Accessibilité : les nouveaux messages du chat sont maintenant annoncés automatiquement aux lecteurs d'écran (zone de journal en direct, mode poli). Aucun changement visible à l'écran.
+
 ## 2026-12-11
 - Accessibilité : la photo de profil s'ouvre aussi au clavier (Entrée ou Espace), et les boutons en icône (voix, réglages, joindre une image, dicter) ont un libellé explicite pour les lecteurs d'écran. Aucun changement visible à l'écran.
 ## 2026-12-10
