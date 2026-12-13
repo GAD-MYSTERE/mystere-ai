@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-13
+- Correction d'un bug d'envoi : l'API Gemini exige un historique qui commence par un message de l'utilisateur, or celui-ci pouvait débuter par le message d'accueil de l'IA. Les messages d'IA en tête sont désormais écartés et deux tours de même rôle fusionnés : les réponses repartent normalement après avoir rouvert l'application.
+
 ## 2026-12-12
 - Accessibilité : les nouveaux messages du chat sont maintenant annoncés automatiquement aux lecteurs d'écran (zone de journal en direct, mode poli). Aucun changement visible à l'écran.
 
