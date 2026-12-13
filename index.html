@@ -609,6 +609,17 @@
         parts.push({ text: txt });
         return { role: (m.role === "user" ? "user" : "model"), parts: parts };
       });
+      /* Gemini exige un historique qui commence par l'utilisateur et alterne user/model :
+         on écarte les messages d'IA en tête et on fusionne deux tours de même rôle. */
+      var clean = [];
+      contents.forEach(function(c){
+        if(!clean.length && c.role !== "user") return;
+        var last = clean[clean.length - 1];
+        if(last && last.role === c.role){ last.parts = last.parts.concat(c.parts); return; }
+        clean.push({ role: c.role, parts: c.parts.slice() });
+      });
+      if(!clean.length) clean = [{ role: "user", parts: [{ text: userText || "Bonjour" }] }];
+      contents = clean;
       var baseReq = {
         systemInstruction: { parts: [{ text: systemPrompt() }] },
         contents: contents,
