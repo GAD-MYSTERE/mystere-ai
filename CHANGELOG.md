@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-14
+- Robustesse : la touche Entrée n'envoie plus le message pendant la composition d'un texte (clavier avec méthode de saisie ou correcteur automatique), ce qui pouvait envoyer une phrase incomplète. Aucun changement visible à l'écran.
+
 ## 2026-12-13
 - Correction d'un bug d'envoi : l'API Gemini exige un historique qui commence par un message de l'utilisateur, or celui-ci pouvait débuter par le message d'accueil de l'IA. Les messages d'IA en tête sont désormais écartés et deux tours de même rôle fusionnés : les réponses repartent normalement après avoir rouvert l'application.
 
