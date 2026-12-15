@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-15
+- Correction d'un bug de dictée : le texte déjà tapé n'est plus effacé quand on utilise le micro, la dictée s'ajoute à la suite du texte existant. Aucun changement visible à l'écran.
+
 ## 2026-12-14
 - Robustesse : la touche Entrée n'envoie plus le message pendant la composition d'un texte (clavier avec méthode de saisie ou correcteur automatique), ce qui pouvait envoyer une phrase incomplète. Aucun changement visible à l'écran.
 
