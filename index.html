@@ -516,12 +516,14 @@
   $("micBtn").addEventListener("click", function(){
     if(!SR){ alert("La dictée vocale n'est pas disponible sur ce navigateur. Tu peux quand même écouter les réponses, et écrire ta question."); return; }
     if(listening){ rec.stop(); return; }
+    var base = $("input").value;
+    if(base && !/\s$/.test(base)) base += " ";
     rec = new SR();
     rec.lang = "fr-FR"; rec.interimResults = true; rec.continuous = false;
     rec.onresult = function(e){
       var t = "";
       for(var i=e.resultIndex;i<e.results.length;i++) t += e.results[i][0].transcript;
-      $("input").value = t;
+      $("input").value = base + t;
       autoGrow();
     };
     rec.onend = function(){ listening = false; $("micBtn").classList.remove("rec"); };
