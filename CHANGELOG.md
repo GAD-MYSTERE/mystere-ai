@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-16
+- Mise à jour : quand la connexion est là, l'application se recharge depuis le réseau, donc une correction arrive dès la première visite (avant, elle pouvait servir l'ancienne version une fois de plus). Hors ligne, l'application s'ouvre toujours normalement.
+
 ## 2026-12-15
 - Correction d'un bug de dictée : le texte déjà tapé n'est plus effacé quand on utilise le micro, la dictée s'ajoute à la suite du texte existant. Aucun changement visible à l'écran.
 
