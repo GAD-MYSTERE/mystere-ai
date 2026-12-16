@@ -226,6 +226,9 @@
   var speaking = true;   // voix activée par défaut
   var busy = false;
 
+  /* Relais Cloudflare : la cle Google reste sur le serveur, rien a saisir ici. */
+  var RELAY = "https://mystere-ai-relay.gad-mystere.workers.dev/";
+
   var SYSTEM = [
     "Tu es Mystère AI, un assistant personnel francophone, chaleureux, direct et concret.",
     "Tu donnes des conseils dans tous les domaines : études, travail, argent, relations, santé, cuisine, code, démarches, spiritualité, vie quotidienne.",
@@ -576,7 +579,7 @@
       done("La réponse n'arrive pas : le réseau ou le service est trop lent. Réessaie dans un instant.");
     }, 45000);
 
-    if(!S.key){ setTimeout(function(){ done(localAnswer(userText)); }, 550); return; }
+    if(!S.key && !RELAY){ setTimeout(function(){ done(localAnswer(userText)); }, 550); return; }
 
     var hist = MSGS.slice(-24).map(function(m){ return { role: m.role, content: m.content, image: m.image }; });
     var req;
@@ -652,11 +655,18 @@
         return out;
       };
       var callModel = function(model, withHeader, noSearch){
-        var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-        var opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: noSearch ? mkPayload(false) : payload };
-        if(withHeader){ opts.headers["x-goog-api-key"] = S.key; }
-        else { url += "?key=" + encodeURIComponent(S.key); }
-        var ac = new AbortController(), to = setTimeout(function(){ try{ ac.abort(); }catch(_){} }, 12000);
+        var url, opts;
+        if(RELAY){
+          url = RELAY;
+          opts = { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: model, contents: baseReq.contents, systemInstruction: baseReq.systemInstruction, generationConfig: baseReq.generationConfig }) };
+        } else {
+          url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+          opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: noSearch ? mkPayload(false) : payload };
+          if(withHeader){ opts.headers["x-goog-api-key"] = S.key; }
+          else { url += "?key=" + encodeURIComponent(S.key); }
+        }
+        var ac = new AbortController(), to = setTimeout(function(){ try{ ac.abort(); }catch(_){} }, 15000);
         opts.signal = ac.signal;
         return fetch(url, opts).then(function(r){
           clearTimeout(to);
@@ -680,6 +690,7 @@
         });
       };
       var listModels = function(){
+        if(RELAY) return Promise.resolve([]);
         return fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=50", { headers: { "x-goog-api-key": S.key } })
           .then(function(r){ return r.json(); })
           .then(function(j){
@@ -788,7 +799,9 @@
     $("elKey").value = S.elKey || "";
     $("elBox").classList.toggle("hidden", ($("ttsMode").value !== "eleven"));
     if(S.elKey) loadElevenVoices();
-    $("cfgState").innerHTML = S.key
+    $("cfgState").innerHTML = RELAY
+      ? '<span class="ok">Relais Cloudflare actif : l\u2019IA compl\u00e8te r\u00e9pond sans cl\u00e9 \u00e0 saisir.</span>'
+      : S.key
       ? '<span class="ok">Clé enregistrée (' + providerLabel(S.provider) + ').</span> Mystère AI répond avec l\'IA complète.'
       : 'Mode démo : sans clé, Mystère AI répond avec des réponses locales limitées. Choisis Google Gemini pour une clé gratuite.';
     $("sheet").classList.remove("hidden");
