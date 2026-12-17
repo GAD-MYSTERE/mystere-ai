@@ -1,6 +1,7 @@
 # Journal des modifications
 
 ## 2026-12-17
+- Relais remis en service : Google a retiré en décembre les anciens modèles Gemini utilisés par le relais, ce qui bloquait les réponses. Le relais utilise maintenant gemini-3.5-flash-lite, avec repli automatique sur gemini-3.8-flash, et les réponses repartent en quelques secondes.
 - Robustesse : si quelqu'un choisit OpenAI dans les réglages sans y coller de clé, l'application passe désormais par le relais au lieu d'envoyer une requête sans clé qui échouait. Aucun changement visible à l'écran.
 
 ## 2026-12-16
