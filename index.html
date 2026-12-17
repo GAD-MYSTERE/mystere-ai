@@ -584,7 +584,8 @@
     var hist = MSGS.slice(-24).map(function(m){ return { role: m.role, content: m.content, image: m.image }; });
     var req;
 
-    if((S.provider || "gemini") === "openai"){
+    /* Sans clé propre, on passe par le relais Gemini même si OpenAI a été choisi dans les réglages. */
+    if((S.provider || "gemini") === "openai" && S.key){
       req = fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + S.key },
