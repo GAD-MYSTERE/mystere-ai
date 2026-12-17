@@ -763,7 +763,7 @@
           })
           .catch(function(){
             clearTimeout(pt);
-            done("Google ne répond pas depuis ton réseau, et le moteur de secours n'a pas abouti. Réessaie dans un instant.");
+            done("L'IA ne répond pas pour l'instant (détail : " + m.slice(0, 140) + "). Réessaie dans un instant.");
           });
         return;
       }
