@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-17
+- Robustesse : si quelqu'un choisit OpenAI dans les réglages sans y coller de clé, l'application passe désormais par le relais au lieu d'envoyer une requête sans clé qui échouait. Aucun changement visible à l'écran.
+
 ## 2026-12-16
 - Mise à jour : quand la connexion est là, l'application se recharge depuis le réseau, donc une correction arrive dès la première visite (avant, elle pouvait servir l'ancienne version une fois de plus). Hors ligne, l'application s'ouvre toujours normalement.
 - Relais Cloudflare en ligne : l'application envoie les questions au relais, la clé Google reste sur le serveur et les visiteurs discutent sans rien créer ni coller.
