@@ -1,4 +1,4 @@
-name: Contrôle d'encodage
+name: ContrÃ´le d'encodage
 on:
   push:
   workflow_dispatch:
@@ -9,5 +9,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifier les accents et caractères UTF-8
+      - name: VÃ©rifier les accents et caractÃ¨res UTF-8
         run: node tools/verifier-encodage.mjs
