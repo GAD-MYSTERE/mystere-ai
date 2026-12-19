@@ -1,39 +1,39 @@
 # Journal des modifications
 
 ## 2026-12-19
-- Correction d'un défaut d'affichage : le site montrait des caractères bizarres à la place des accents, dans l'onglet du navigateur comme dans la page. L'encodage est rétabli : « Mystère AI » s'affiche correctement partout, y compris sur l'écran d'accueil du téléphone.
-- Ajout d'un contrôle automatique à la source : à chaque mise à jour du dépôt, une vérification refuse tout texte dont les accents redeviennent des caractères doubles, et le journal ne contient plus lui-même de texte corrompu.
+- Correction d'un dÃ©faut d'affichage : le site montrait des caractÃ¨res bizarres Ã  la place des accents, dans l'onglet du navigateur comme dans la page. L'encodage est rÃ©tabli : Â« MystÃ¨re AI Â» s'affiche correctement partout, y compris sur l'Ã©cran d'accueil du tÃ©lÃ©phone.
+- Ajout d'un contrÃ´le automatique Ã  la source : Ã  chaque mise Ã  jour du dÃ©pÃ´t, une vÃ©rification refuse tout texte dont les accents redeviennent des caractÃ¨res doubles, et le journal ne contient plus lui-mÃªme de texte corrompu.
 
 ## 2026-12-18
-- Si le téléphone n'a pas de réseau, l'application le dit immédiatement au lieu de laisser croire que la question est partie puis d'afficher une erreur au bout de 45 secondes. Le texte tapé reste dans le champ pour être renvoyé d'un geste une fois la connexion revenue.
+- Si le tÃ©lÃ©phone n'a pas de rÃ©seau, l'application le dit immÃ©diatement au lieu de laisser croire que la question est partie puis d'afficher une erreur au bout de 45 secondes. Le texte tapÃ© reste dans le champ pour Ãªtre renvoyÃ© d'un geste une fois la connexion revenue.
 
 ## 2026-12-17
-- Relais remis en service : Google a retiré en décembre les anciens modèles Gemini utilisés par le relais, ce qui bloquait les réponses. Le relais utilise maintenant gemini-3.5-flash-lite, avec repli automatique sur gemini-3.8-flash, et les réponses repartent en quelques secondes.
-- Robustesse : si quelqu'un choisit OpenAI dans les réglages sans y coller de clé, l'application passe désormais par le relais au lieu d'envoyer une requête sans clé qui échouait. Aucun changement visible à l'écran.
+- Relais remis en service : Google a retirÃ© en dÃ©cembre les anciens modÃ¨les Gemini utilisÃ©s par le relais, ce qui bloquait les rÃ©ponses. Le relais utilise maintenant gemini-3.5-flash-lite, avec repli automatique sur gemini-3.8-flash, et les rÃ©ponses repartent en quelques secondes.
+- Robustesse : si quelqu'un choisit OpenAI dans les rÃ©glages sans y coller de clÃ©, l'application passe dÃ©sormais par le relais au lieu d'envoyer une requÃªte sans clÃ© qui Ã©chouait. Aucun changement visible Ã  l'Ã©cran.
 
 ## 2026-12-16
-- Mise à jour : quand la connexion est là, l'application se recharge depuis le réseau, donc une correction arrive dès la première visite (avant, elle pouvait servir l'ancienne version une fois de plus). Hors ligne, l'application s'ouvre toujours normalement.
-- Relais Cloudflare en ligne : l'application envoie les questions au relais, la clé Google reste sur le serveur et les visiteurs discutent sans rien créer ni coller.
+- Mise Ã  jour : quand la connexion est lÃ , l'application se recharge depuis le rÃ©seau, donc une correction arrive dÃ¨s la premiÃ¨re visite (avant, elle pouvait servir l'ancienne version une fois de plus). Hors ligne, l'application s'ouvre toujours normalement.
+- Relais Cloudflare en ligne : l'application envoie les questions au relais, la clÃ© Google reste sur le serveur et les visiteurs discutent sans rien crÃ©er ni coller.
 
 ## 2026-12-15
-- Correction d'un bug de dictée : le texte déjà tapé n'est plus effacé quand on utilise le micro, la dictée s'ajoute à la suite du texte existant. Aucun changement visible à l'écran.
+- Correction d'un bug de dictÃ©e : le texte dÃ©jÃ  tapÃ© n'est plus effacÃ© quand on utilise le micro, la dictÃ©e s'ajoute Ã  la suite du texte existant. Aucun changement visible Ã  l'Ã©cran.
 
 ## 2026-12-14
-- Robustesse : la touche Entrée n'envoie plus le message pendant la composition d'un texte (clavier avec méthode de saisie ou correcteur automatique), ce qui pouvait envoyer une phrase incomplète. Aucun changement visible à l'écran.
+- Robustesse : la touche EntrÃ©e n'envoie plus le message pendant la composition d'un texte (clavier avec mÃ©thode de saisie ou correcteur automatique), ce qui pouvait envoyer une phrase incomplÃ¨te. Aucun changement visible Ã  l'Ã©cran.
 
 ## 2026-12-13
-- Correction d'un bug d'envoi : l'API Gemini exige un historique qui commence par un message de l'utilisateur, or celui-ci pouvait débuter par le message d'accueil de l'IA. Les messages d'IA en tête sont désormais écartés et deux tours de même rôle fusionnés : les réponses repartent normalement après avoir rouvert l'application.
+- Correction d'un bug d'envoi : l'API Gemini exige un historique qui commence par un message de l'utilisateur, or celui-ci pouvait dÃ©buter par le message d'accueil de l'IA. Les messages d'IA en tÃªte sont dÃ©sormais Ã©cartÃ©s et deux tours de mÃªme rÃ´le fusionnÃ©s : les rÃ©ponses repartent normalement aprÃ¨s avoir rouvert l'application.
 
 ## 2026-12-12
-- Accessibilité : les nouveaux messages du chat sont maintenant annoncés automatiquement aux lecteurs d'écran (zone de journal en direct, mode poli). Aucun changement visible à l'écran.
+- AccessibilitÃ© : les nouveaux messages du chat sont maintenant annoncÃ©s automatiquement aux lecteurs d'Ã©cran (zone de journal en direct, mode poli). Aucun changement visible Ã  l'Ã©cran.
 
 ## 2026-12-11
-- Accessibilité : la photo de profil s'ouvre aussi au clavier (Entrée ou Espace), et les boutons en icône (voix, réglages, joindre une image, dicter) ont un libellé explicite pour les lecteurs d'écran. Aucun changement visible à l'écran.
+- AccessibilitÃ© : la photo de profil s'ouvre aussi au clavier (EntrÃ©e ou Espace), et les boutons en icÃ´ne (voix, rÃ©glages, joindre une image, dicter) ont un libellÃ© explicite pour les lecteurs d'Ã©cran. Aucun changement visible Ã  l'Ã©cran.
 ## 2026-12-10
-- Accessibilité : le champ de saisie et le bouton d'envoi portent désormais un libellé explicite pour les lecteurs d'écran (« Ton message », « Envoyer le message »). Aucun changement visible à l'écran.
+- AccessibilitÃ© : le champ de saisie et le bouton d'envoi portent dÃ©sormais un libellÃ© explicite pour les lecteurs d'Ã©cran (Â« Ton message Â», Â« Envoyer le message Â»). Aucun changement visible Ã  l'Ã©cran.
 
 ## 2026-12-09
-- Correction d'un problème d'encodage : les accents et les emoji s'affichaient en caractères doubles (par exemple « Mystère AI » et « répondre » se lisaient avec des symboles bizarres à la place des accents). 224 séquences réparées : le texte s'affiche désormais correctement, titre et onglet compris.
+- Correction d'un problÃ¨me d'encodage : les accents et les emoji s'affichaient en caractÃ¨res doubles (par exemple Â« MystÃ¨re AI Â» et Â« rÃ©pondre Â» se lisaient avec des symboles bizarres Ã  la place des accents). 224 sÃ©quences rÃ©parÃ©es : le texte s'affiche dÃ©sormais correctement, titre et onglet compris.
 
 ## 2026-12-08
-- Ajout d'une description de page et de balises Open Graph : le lien du site affiche désormais un aperçu propre quand on le partage (WhatsApp, réseaux sociaux).
+- Ajout d'une description de page et de balises Open Graph : le lien du site affiche dÃ©sormais un aperÃ§u propre quand on le partage (WhatsApp, rÃ©seaux sociaux).
