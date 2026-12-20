@@ -1,6 +1,6 @@
 # Mystère AI
 
-Assistant francophone sous forme d'application web (PWA) : discussion écrite ou vocale, réponses lues à voix haute, recherche sur Internet et lecture des images, grâce à une clé personnelle Google Gemini.
+Assistant francophone sous forme d'application web (PWA) : discussion écrite ou vocale, réponses lues à voix haute, recherche sur Internet en direct avec sources, lecture des images et des documents (PDF, Word, texte), création d'images. Fonctionne sans clé grâce au relais Cloudflare du projet, ou avec une clé personnelle Google Gemini.
 
 ## Contenu du dépôt
 
@@ -12,10 +12,10 @@ Assistant francophone sous forme d'application web (PWA) : discussion écrite ou
 ## Utilisation
 
 1. Ouvrir `index.html` dans Chrome, ou servir le dossier depuis n'importe quel hébergement statique.
-2. Dans l'application, ouvrir les réglages et coller une clé Google Gemini créée sur https://aistudio.google.com/apikey.
+2. Sans configuration, l'application passe par le relais Cloudflare du projet. Optionnellement, ouvrir les réglages pour coller une clé personnelle Google Gemini créée sur https://aistudio.google.com/apikey.
 3. Optionnellement, renseigner une clé ElevenLabs pour la voix.
 
-La clé et la conversation restent enregistrées dans le navigateur du téléphone ; rien ne passe par un serveur intermédiaire.
+La clé, le profil et la conversation restent enregistrés dans le navigateur du téléphone. Les questions passent par le relais du projet (la clé Google reste côté serveur) ou, si une clé personnelle est saisie, par Google directement.
 
 ## Publier
 
