@@ -1,6 +1,9 @@
 # Journal des modifications
 
 ## 2026-12-20
+- Mystère AI peut maintenant chercher sur Internet en direct : pour les questions d'actualité, de météo, de prix ou d'horaires, l'application consulte le web avant de répondre et affiche les sources utilisées. La météo est lue sur Open-Meteo pour la ville demandée.
+- Lecture de vrais documents : PDF, fichier Word (.docx) et fichier texte (.txt, .md, .csv, .json) envoyés depuis le bouton ＋. L'application les résume et répond aux questions dessus.
+- Création d'images : un nouveau bouton « 🎨 Créer une image » dans le menu ＋ génère une illustration à partir d'une description et l'affiche dans la conversation.
 - Correction d'un bug pour les personnes qui utilisent leur propre clé OpenAI : dès le deuxième message, l'historique envoyé à OpenAI contenait un rôle que ce service refuse, ce qui provoquait une erreur. L'historique est désormais traduit au format attendu, photos comprises. Aucun changement pour ceux qui passent par le relais.
 
 ## 2026-12-19
