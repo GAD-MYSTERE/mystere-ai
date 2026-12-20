@@ -1,4 +1,4 @@
-const C='mystere-v2';
+const C='mystere-v3';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{
   e.waitUntil(
@@ -10,7 +10,9 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
   const r=e.request;
   if(r.method!=='GET') return;
-  if(new URL(r.url).origin!==self.location.origin) return;
+  var u=new URL(r.url);
+  if(u.origin!==self.location.origin) return;
+  if(u.searchParams.has('ver')) return;
   if(r.mode==='navigate'){
     e.respondWith(
       fetch(r).then(res=>{
