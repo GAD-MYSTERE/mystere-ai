@@ -1,6 +1,7 @@
 # Journal des modifications
 
 ## 2026-12-20
+- Les demandes du type « Crée une image… » tapées dans le chat lancent maintenant directement la création d’image (sans attendre l’IA texte), avec une deuxième tentative automatique. Le message d’attente ne accuse plus la connexion : il précise que c’est le service d’IA qui tarde.
 - Mystère AI peut maintenant chercher sur Internet en direct : pour les questions d'actualité, de météo, de prix ou d'horaires, l'application consulte le web avant de répondre et affiche les sources utilisées. La météo est lue sur Open-Meteo pour la ville demandée.
 - Lecture de vrais documents : PDF, fichier Word (.docx) et fichier texte (.txt, .md, .csv, .json) envoyés depuis le bouton ＋. L'application les résume et répond aux questions dessus.
 - Création d'images : un nouveau bouton « 🎨 Créer une image » dans le menu ＋ génère une illustration à partir d'une description et l'affiche dans la conversation.
