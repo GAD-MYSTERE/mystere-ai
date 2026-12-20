@@ -696,7 +696,7 @@
     dots.className = "dots"; dots.textContent = "🎨 Je dessine…";
     $("log").appendChild(dots);
     $("log").scrollTop = $("log").scrollHeight;
-    var done = false, timer = null;
+    var done = false, timer = null, tries = 0;
     var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=1024&height=1024&nologo=true&seed=" + Math.floor(Math.random() * 1000000);
     function finish(){ if(dots.parentNode) dots.parentNode.removeChild(dots); if(timer) clearTimeout(timer); busy = false; $("hState").textContent = "en ligne"; }
     function ok(){
@@ -722,11 +722,18 @@
       if(done) return; done = true; finish();
       push("ai", "Je n'arrive pas à créer l'image pour le moment. Réessaie dans un instant ou reformule ta description.");
     }
-    var im = new Image();
-    im.onload = ok;
-    im.onerror = fail;
-    timer = setTimeout(fail, 90000);
-    im.src = url;
+    function loadImage(){
+      var im = new Image();
+      im.onload = ok;
+      im.onerror = function(){
+        if(tries < 2){ tries++; url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=1024&height=1024&nologo=true&seed=" + Math.floor(Math.random() * 1000000); loadImage(); }
+        else fail();
+      };
+      im.referrerPolicy = "no-referrer";
+      im.src = url;
+    }
+    timer = setTimeout(fail, 100000);
+    loadImage();
   }
 
   /* ---------- Envoi ---------- */
@@ -741,6 +748,12 @@
   });
   $("sendBtn").addEventListener("click", send);
 
+  function isImageRequest(q){
+    var t = String(q || "").toLowerCase();
+    if(!/(image|photo|logo|affiche|illustration|dessin|avatar|portrait)/.test(t)) return false;
+    if(/(cherche|recherche|trouve|explique|comment|pourquoi|réponds|reponds|décris|decris|analyse|traduis|lis|résume|resume)/.test(t)) return false;
+    return /(crée|créer|cree|creer|génère|générer|genere|generer|dessine|dessiner|fais|faire|fabrique|peins|peindre|imagine)[ -]?(moi)?/.test(t);
+  }
   function send(){
     var txt = $("input").value.trim();
     if(!txt || busy) return;
@@ -750,8 +763,9 @@
       return;
     }
     $("input").value = ""; autoGrow();
-    push("user", txt);
     if(window.speechSynthesis) window.speechSynthesis.cancel();
+    if(isImageRequest(txt)){ makeImage(txt); return; }
+    push("user", txt);
     reply(txt);
   }
 
@@ -781,7 +795,7 @@
       push("ai", out);
     };
     watchdog = setTimeout(function(){
-      done("La réponse n'arrive pas : le réseau ou le service est trop lent. Réessaie dans un instant.");
+      done("Le service d'IA met trop de temps à répondre — ta connexion n'est pas en cause. Réessaie dans un instant.");
     }, 75000);
 
     if(!S.key && !RELAY){ setTimeout(function(){ done(localAnswer(userText)); }, 550); return; }
@@ -890,7 +904,7 @@
           if(withHeader){ opts.headers["x-goog-api-key"] = S.key; }
           else { url += "?key=" + encodeURIComponent(S.key); }
         }
-        var ac = new AbortController(), to = setTimeout(function(){ try{ ac.abort(); }catch(_){} }, 35000);
+        var ac = new AbortController(), to = setTimeout(function(){ try{ ac.abort(); }catch(_){} }, wantSearch ? 35000 : 20000);
         opts.signal = ac.signal;
         return fetch(url, opts).then(function(r){
           clearTimeout(to);
