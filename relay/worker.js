@@ -204,7 +204,7 @@ async function newsSearch(q) {
     var out = [];
     var re = /<item>([\s\S]*?)<\/item>/g;
     var m;
-    while ((m = re.exec(xml)) && out.length < 6) {
+    while ((m = re.exec(xml)) && out.length < 9) {
       var b = m[1];
       var t = /<title>([\s\S]*?)<\/title>/.exec(b);
       var l = /<link>([\s\S]*?)<\/link>/.exec(b);
@@ -427,7 +427,7 @@ async function handle(request) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   var key = (typeof GEMINI_KEY !== "undefined") ? GEMINI_KEY : null;
   if (request.method === "GET") {
-    return json({ ok: true, service: "mystere-ai-relay", version: 39, keySet: !!key, primary: PRIMARY, fallback: FALLBACK }, 200);
+    return json({ ok: true, service: "mystere-ai-relay", version: 40, keySet: !!key, primary: PRIMARY, fallback: FALLBACK }, 200);
   }
   if (request.method !== "POST") return json({ error: "Methode non autorisee" }, 405);
   if (!key) return json({ error: "Relais non configure : cle absente" }, 500);
@@ -463,7 +463,9 @@ async function handle(request) {
         if (!used.wx) used.results = await bingSearch(sq);
       } else if (isNewsy(q)) {
         var both = await Promise.all([bingSearch(sq), newsSearch(sq)]);
-        used.results = both[0] || []; used.news = both[1] || [];
+        var nkw = sq.split(/\s+/).filter(function (x) { return x.length > 2; });
+        used.results = (both[0] || []).filter(function (r) { return relevanceScore(r, nkw.slice(0, 2)) > 0; });
+        used.news = (both[1] || []).filter(function (n) { return relevanceScore({ title: n.title, snippet: "" }, nkw) > 0; });
       } else {
         used.results = await bingSearch(sq);
       }
