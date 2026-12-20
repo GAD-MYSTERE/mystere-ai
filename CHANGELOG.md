@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-20
+- Correction d'un bug pour les personnes qui utilisent leur propre clé OpenAI : dès le deuxième message, l'historique envoyé à OpenAI contenait un rôle que ce service refuse, ce qui provoquait une erreur. L'historique est désormais traduit au format attendu, photos comprises. Aucun changement pour ceux qui passent par le relais.
+
 ## 2026-12-19
 - Correction d'un défaut d'affichage : le site montrait des caractères bizarres à la place des accents, dans l'onglet du navigateur comme dans la page. L'encodage est rétabli : « Mystère AI » s'affiche correctement partout, y compris sur l'écran d'accueil du téléphone.
 - Ajout d'un contrôle automatique à la source : à chaque mise à jour du dépôt, une vérification refuse tout texte dont les accents redeviennent des caractères doubles, et le journal ne contient plus lui-même de texte corrompu.
