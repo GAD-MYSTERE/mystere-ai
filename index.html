@@ -110,6 +110,9 @@
                     border-radius:12px;cursor:pointer}
   .att-sheet button:active{background:rgba(255,255,255,.07)}
   .msg img.shot{display:block;max-width:210px;max-height:250px;border-radius:12px;margin-bottom:6px}
+  .msg .doc{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 10px;margin-bottom:4px;font-size:13px;line-height:1.35;max-width:100%;word-break:break-word}
+  .msg img.gen{display:block;width:100%;max-width:300px;border-radius:14px;margin-top:6px;border:1px solid var(--line)}
+  .msg .save{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent);text-decoration:underline}
   @keyframes pulse{50%{opacity:.65}}
 
   /* ---------- Panneau réglages ---------- */
@@ -172,11 +175,12 @@
     <div id="attMenu" class="att-sheet hidden">
       <button id="attCam">📷 Prendre une photo</button>
       <button id="attGal">🖼️ Choisir dans la galerie</button>
-      <button id="attFile">📎 Envoyer un fichier</button>
+      <button id="attFile">📎 Envoyer un document (PDF, Word, texte)</button>
+      <button id="attImg">🎨 Créer une image</button>
     </div>
     <input id="camInput" type="file" accept="image/*" capture="environment" style="display:none">
     <input id="galInput" type="file" accept="image/*" style="display:none">
-    <input id="fileInput" type="file" accept="image/*" style="display:none">
+    <input id="fileInput" type="file" accept="image/*,application/pdf,.pdf,.docx,.txt,.md,.csv,.json" style="display:none">
   </section>
 
   <!-- ====== RÉGLAGES ====== -->
@@ -504,16 +508,164 @@
     };
     fr.readAsDataURL(file);
   }
+  /* ---------- Documents (PDF, Word, texte) ---------- */
+  function fileExt(name){ var m = /\.([a-z0-9]+)$/i.exec(name || ""); return m ? m[1].toLowerCase() : ""; }
+  function readFileText(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(String(fr.result || "")); };
+      fr.onerror = function(){ rej(new Error("lecture impossible")); };
+      fr.readAsText(file);
+    });
+  }
+  function readFileDataURL(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(String(fr.result || "")); };
+      fr.onerror = function(){ rej(new Error("lecture impossible")); };
+      fr.readAsDataURL(file);
+    });
+  }
+  function readFileBuffer(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(fr.result); };
+      fr.onerror = function(){ rej(new Error("lecture impossible")); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+  function unzipEntry(buf, wanted){
+    var u8 = new Uint8Array(buf), dv = new DataView(buf), eocd = -1;
+    for(var i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--){
+      if(u8[i] === 0x50 && u8[i+1] === 0x4b && u8[i+2] === 0x05 && u8[i+3] === 0x06){ eocd = i; break; }
+    }
+    if(eocd < 0) throw new Error("archive illisible");
+    var count = dv.getUint16(eocd + 10, true), p = dv.getUint32(eocd + 16, true);
+    for(var n = 0; n < count; n++){
+      if(dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true), compSize = dv.getUint32(p + 20, true), nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true), localOff = dv.getUint32(p + 42, true);
+      var name = new TextDecoder("utf-8").decode(u8.subarray(p + 46, p + 46 + nameLen));
+      if(name === wanted){
+        var nl = dv.getUint16(localOff + 26, true), el = dv.getUint16(localOff + 28, true);
+        var start = localOff + 30 + nl + el;
+        return { method: method, data: u8.subarray(start, start + compSize) };
+      }
+      p += 46 + nameLen + extraLen + commentLen;
+    }
+    return null;
+  }
+  async function inflateRawBytes(bytes){
+    if(typeof DecompressionStream === "undefined") throw new Error("NO_INFLATE");
+    var ds = new DecompressionStream("deflate-raw");
+    var stream = new Blob([bytes]).stream().pipeThrough(ds);
+    var ab = await new Response(stream).arrayBuffer();
+    return new Uint8Array(ab);
+  }
+  async function docxToText(buf){
+    var entry = unzipEntry(buf, "word/document.xml");
+    if(!entry) throw new Error("document Word illisible");
+    var bytes = entry.data;
+    if(entry.method === 8) bytes = await inflateRawBytes(bytes);
+    else if(entry.method !== 0) throw new Error("compression non prise en charge");
+    var xml = new TextDecoder("utf-8").decode(bytes);
+    xml = xml.replace(/<w:tab\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n").replace(/<\/w:tc>/g, "\t").replace(/<\/w:tr>/g, "\n");
+    var txt = xml.replace(/<[^>]+>/g, "");
+    txt = txt.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function(m, d){ return String.fromCharCode(+d); }).replace(/&amp;/g, "&");
+    return txt.replace(/\n{3,}/g, "\n\n").trim();
+  }
+  var DOC_MAX = 80000;
+  function capDoc(txt){
+    if(txt.length <= DOC_MAX) return txt;
+    return txt.slice(0, DOC_MAX) + "\n\n[Document tronqué : seuls les 80 000 premiers caractères ont été lus.]";
+  }
+  function bubbleDoc(label, caption){
+    var d = document.createElement("div");
+    d.className = "msg me";
+    var chip = document.createElement("div");
+    chip.className = "doc"; chip.textContent = label;
+    d.appendChild(chip);
+    if(caption) d.appendChild(document.createTextNode(caption));
+    $("log").appendChild(d);
+    $("log").scrollTop = $("log").scrollHeight;
+  }
+  function sendDoc(name, mime, b64, docText, kind){
+    var caption = ($("input").value || "").trim();
+    $("input").value = ""; autoGrow();
+    var placeholder = "[document : " + name + "]";
+    MSGS.push({ role: "user", content: caption || placeholder, file: b64 ? { name: name, mime: mime, data: b64 } : null, docName: name, docText: docText || "", at: Date.now() });
+    save();
+    bubbleDoc((kind === "pdf" ? "📄 " : "📝 ") + name, caption);
+    reply(caption || "Lis ce document, résume-le en points clés en français, puis dis-moi ce qu'il contient d'important.");
+  }
+  async function handleAnyFile(file){
+    if(!file) return;
+    var ext = fileExt(file.name || ""), type = (file.type || "").toLowerCase();
+    if(/^image\//.test(type)){ handlePhoto(file); return; }
+    if(type === "application/pdf" || ext === "pdf"){
+      if(file.size > 10 * 1024 * 1024){ alert("Ce PDF est trop lourd (plus de 10 Mo). Envoie une version plus légère ou une photo des pages utiles."); return; }
+      $("hState").textContent = "lecture…";
+      try{
+        var du = await readFileDataURL(file);
+        var b64 = du.slice(du.indexOf(",") + 1);
+        $("hState").textContent = "en ligne";
+        sendDoc(file.name, "application/pdf", b64, "", "pdf");
+      }catch(e){ $("hState").textContent = "en ligne"; alert("Impossible de lire ce PDF. Réessaie avec un autre fichier."); }
+      return;
+    }
+    if(ext === "docx"){
+      $("hState").textContent = "lecture…";
+      try{
+        var buf = await readFileBuffer(file);
+        var dtxt = await docxToText(buf);
+        $("hState").textContent = "en ligne";
+        if(!dtxt){ alert("Ce document Word semble vide."); return; }
+        sendDoc(file.name, "", "", capDoc(dtxt), "texte");
+      }catch(e){
+        $("hState").textContent = "en ligne";
+        if(e && e.message === "NO_INFLATE") alert("La lecture des fichiers Word n'est pas disponible sur ce navigateur. Envoie plutôt une photo ou un PDF du document.");
+        else alert("Impossible de lire ce document Word. Envoie-le plutôt en PDF ou en photo.");
+      }
+      return;
+    }
+    var textExts = ["txt", "md", "markdown", "csv", "json", "log"];
+    if(textExts.indexOf(ext) >= 0 || /^text\//.test(type)){
+      $("hState").textContent = "lecture…";
+      try{
+        var t = await readFileText(file);
+        $("hState").textContent = "en ligne";
+        if(!t.trim()){ alert("Ce fichier texte est vide."); return; }
+        sendDoc(file.name, type || "text/plain", "", capDoc(t), "texte");
+      }catch(e){ $("hState").textContent = "en ligne"; alert("Impossible de lire ce fichier texte."); }
+      return;
+    }
+    if(ext === "doc"){ alert("L'ancien format Word (.doc) n'est pas lisible ici. Enregistre-le en PDF ou en .docx, ou envoie une photo du document."); return; }
+    alert("Format non reconnu. Formats acceptés : photos, PDF, Word (.docx), texte (.txt, .md, .csv, .json).");
+  }
+
   $("plusBtn").addEventListener("click", function(){ $("attMenu").classList.toggle("hidden"); });
   $("attCam").addEventListener("click", function(){ $("attMenu").classList.add("hidden"); $("camInput").click(); });
   $("attGal").addEventListener("click", function(){ $("attMenu").classList.add("hidden"); $("galInput").click(); });
   $("attFile").addEventListener("click", function(){ $("attMenu").classList.add("hidden"); $("fileInput").click(); });
-  ["camInput","galInput","fileInput"].forEach(function(id){
+  $("attImg").addEventListener("click", function(){
+    $("attMenu").classList.add("hidden");
+    if(busy) return;
+    var q = ($("input").value || "").trim();
+    if(!q) q = (window.prompt("Décris l'image que tu veux créer :") || "").trim();
+    if(!q) return;
+    $("input").value = ""; autoGrow();
+    makeImage(q);
+  });
+  ["camInput","galInput"].forEach(function(id){
     $(id).addEventListener("change", function(){
       var f = this.files && this.files[0];
       this.value = "";
       handlePhoto(f);
     });
+  });
+  $("fileInput").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    this.value = "";
+    handleAnyFile(f);
   });
 
   $("micBtn").addEventListener("click", function(){
@@ -534,6 +686,48 @@
     listening = true; this.classList.add("rec");
     try{ rec.start(); }catch(e){ listening = false; this.classList.remove("rec"); }
   });
+
+  /* ---------- Création d'image ---------- */
+  function makeImage(prompt){
+    busy = true;
+    $("hState").textContent = "image…";
+    push("user", prompt);
+    var dots = document.createElement("div");
+    dots.className = "dots"; dots.textContent = "🎨 Je dessine…";
+    $("log").appendChild(dots);
+    $("log").scrollTop = $("log").scrollHeight;
+    var done = false, timer = null;
+    var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=1024&height=1024&nologo=true&seed=" + Math.floor(Math.random() * 1000000);
+    function finish(){ if(dots.parentNode) dots.parentNode.removeChild(dots); if(timer) clearTimeout(timer); busy = false; $("hState").textContent = "en ligne"; }
+    function ok(){
+      if(done) return; done = true; finish();
+      var d = document.createElement("div");
+      d.className = "msg ai";
+      var t = document.createElement("span");
+      t.className = "tag"; t.textContent = "MYSTÈRE AI";
+      d.appendChild(t);
+      d.appendChild(document.createTextNode("Voici l'image que j'ai créée pour toi :"));
+      var im = document.createElement("img");
+      im.className = "gen"; im.src = url; im.alt = prompt;
+      d.appendChild(im);
+      var a = document.createElement("a");
+      a.className = "save"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Ouvrir ou enregistrer l'image";
+      d.appendChild(a);
+      $("log").appendChild(d);
+      $("log").scrollTop = $("log").scrollHeight;
+      MSGS.push({ role: "ai", content: "[image créée pour : " + prompt + "]", at: Date.now() });
+      save();
+    }
+    function fail(){
+      if(done) return; done = true; finish();
+      push("ai", "Je n'arrive pas à créer l'image pour le moment. Réessaie dans un instant ou reformule ta description.");
+    }
+    var im = new Image();
+    im.onload = ok;
+    im.onerror = fail;
+    timer = setTimeout(fail, 90000);
+    im.src = url;
+  }
 
   /* ---------- Envoi ---------- */
   function autoGrow(){
@@ -562,7 +756,13 @@
   }
 
   /* ---------- Réponse ---------- */
+  function needsLive(q){
+    var s = String(q || "");
+    if(s.length < 4) return false;
+    return /(météo|meteo|temps qu'il fait|température|temperature|pleut|pluie|prévision|prevision|orage|canicule|actualit|news|nouvelle|derni[eè]re|récent|recent|aujourd'hui|actuellement|en ce moment|cette (semaine|année|annee|soir|nuit)|hier|demain|ce matin|ce soir|prix|cours|bourse|crypto|bitcoin|taux de change|score|match|résultat|resultat|classement|élection|election|président|ministre|gouvernement|guerre|conflit|traité|accord|sortie|film|série|serie|nouveaut|disponib|stock|horaire|ouvert|fermé|ferme|qui a gagné|combien coûte|combien coute|202[5-9])/i.test(s);
+  }
   function reply(userText){
+    var wantSearch = needsLive(userText);
     busy = true;
     $("hState").textContent = "écrit…";
     var dots = document.createElement("div");
@@ -582,11 +782,11 @@
     };
     watchdog = setTimeout(function(){
       done("La réponse n'arrive pas : le réseau ou le service est trop lent. Réessaie dans un instant.");
-    }, 45000);
+    }, 75000);
 
     if(!S.key && !RELAY){ setTimeout(function(){ done(localAnswer(userText)); }, 550); return; }
 
-    var hist = MSGS.slice(-24).map(function(m){ return { role: m.role, content: m.content, image: m.image }; });
+    var hist = MSGS.slice(-24).map(function(m){ return { role: m.role, content: m.content, image: m.image, file: m.file, docText: m.docText, docName: m.docName }; });
     var req;
 
     /* Sans clé propre, on passe par le relais Gemini même si OpenAI a été choisi dans les réglages. */
@@ -623,8 +823,17 @@
           var mm = String(m.image).match(/^data:([^;]+);base64,(.*)$/);
           if(mm) parts.push({ inline_data: { mime_type: mm[1], data: mm[2] } });
         }
+        if(m.file && m.file.data && m.file.mime){
+          parts.push({ inline_data: { mime_type: m.file.mime, data: m.file.data } });
+        }
         var txt = m.content || "";
         if(m.image && (!txt || txt === "[photo]")) txt = "Décris cette image en détail et dis-moi ce que tu en penses.";
+        if(m.docText){
+          var intro = "Contenu du document « " + (m.docName || "joint") + " » :\n\n" + m.docText;
+          txt = intro + "\n\n" + ((txt && txt.indexOf("[document : ") !== 0) ? "Demande : " + txt : "Résume ce document en points clés, en français, puis dis-moi ce qu'il contient d'important.");
+        } else if(m.file && m.file.data && (!txt || txt.indexOf("[document : ") === 0)){
+          txt = "Lis ce document et résume-le en points clés, en français, puis dis-moi ce qu'il contient d'important.";
+        }
         parts.push({ text: txt });
         return { role: (m.role === "user" ? "user" : "model"), parts: parts };
       });
@@ -672,15 +881,16 @@
         var url, opts;
         if(RELAY){
           url = RELAY;
-          opts = { method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ model: model, contents: baseReq.contents, systemInstruction: baseReq.systemInstruction, generationConfig: baseReq.generationConfig }) };
+          var rbody = { model: model, contents: baseReq.contents, systemInstruction: baseReq.systemInstruction, generationConfig: baseReq.generationConfig };
+          if(wantSearch) rbody.tools = [{ google_search: {} }];
+          opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rbody) };
         } else {
           url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
           opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: noSearch ? mkPayload(false) : payload };
           if(withHeader){ opts.headers["x-goog-api-key"] = S.key; }
           else { url += "?key=" + encodeURIComponent(S.key); }
         }
-        var ac = new AbortController(), to = setTimeout(function(){ try{ ac.abort(); }catch(_){} }, 15000);
+        var ac = new AbortController(), to = setTimeout(function(){ try{ ac.abort(); }catch(_){} }, 35000);
         opts.signal = ac.signal;
         return fetch(url, opts).then(function(r){
           clearTimeout(to);
