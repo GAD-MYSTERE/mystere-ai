@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-21
+- Nouveau bouton « Sauvegarder la conversation » dans les réglages : il enregistre tout l'échange dans un simple fichier texte daté, lisible sur n'importe quel téléphone ou ordinateur. Utile pour garder une copie de ses réponses, les relire plus tard ou les partager hors de l'application. Le texte est enregistré avec les accents corrects et la date de chaque message.
+
 ## 2026-12-20
 - Un bandeau « Une nouvelle version de Mystère AI est disponible » apparaît tout seul dans l’application déjà ouverte dès qu’une version plus récente est publiée ; le bouton « Actualiser » recharge la page. La vérification ne passe pas par le cache hors-ligne.
 - Les demandes du type « Crée une image… » tapées dans le chat lancent maintenant directement la création d’image (sans attendre l’IA texte), avec une deuxième tentative automatique. Le message d’attente ne accuse plus la connexion : il précise que c’est le service d’IA qui tarde.
