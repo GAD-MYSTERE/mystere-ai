@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.20.2230">
+<meta name="app-version" content="2026.12.21.1900">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -226,6 +226,7 @@
       <p class="tiny" style="text-align:left;margin-top:12px">Clé gratuite sur <b>aistudio.google.com/apikey</b> : un compte Google suffit, aucune carte bancaire.</p>
       <button class="btn" id="saveCfg">Enregistrer</button>
       <button class="btn" id="closeCfg" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Fermer</button>
+      <button class="btn" id="exportChat" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Sauvegarder la conversation</button>
     </div>
   </div>
 </div>
@@ -1086,6 +1087,26 @@
 
   $("closeCfg").addEventListener("click", function(){ $("sheet").classList.add("hidden"); });
 
+  $("exportChat").addEventListener("click", function(){
+    if(!MSGS.length){ alert("Aucune conversation à sauvegarder pour le moment."); return; }
+    var qui = P.prenom || "Moi";
+    var out = ["Mystère AI — conversation avec " + ((P.prenom || "") + " " + (P.nom || "")).trim()];
+    out.push("Sauvegardée le " + new Date().toLocaleString("fr-FR"));
+    out.push("");
+    MSGS.forEach(function(m){
+      out.push("[" + new Date(m.at || Date.now()).toLocaleString("fr-FR") + "] " + (m.role === "user" ? qui : "Mystère AI") + " :");
+      out.push(m.content || "");
+      out.push("");
+    });
+    var blob = new Blob([out.join("\n")], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mystere-ai-" + new Date().toISOString().slice(0, 10) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 3000);
+  });
+
   $("voice").addEventListener("change", function(){
     S.voiceURI = this.value; save();
     try{
@@ -1131,7 +1152,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.20.2230";
+  var BUILD = "2026.12.21.1900";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
