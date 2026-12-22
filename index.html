@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.21.1900">
+<meta name="app-version" content="2026.12.22.1900">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -117,6 +117,10 @@
   .msg .doc{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 10px;margin-bottom:4px;font-size:13px;line-height:1.35;max-width:100%;word-break:break-word}
   .msg img.gen{display:block;width:100%;max-width:300px;border-radius:14px;margin-top:6px;border:1px solid var(--line)}
   .msg .save{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent);text-decoration:underline}
+  .msg .acts{display:flex;gap:8px;margin-top:8px}
+  .msg .act{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--txt);
+           font:inherit;font-size:12px;line-height:1;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  .msg .act:active{background:rgba(47,211,192,.22);border-color:var(--accent)}
   @keyframes pulse{50%{opacity:.65}}
 
   /* ---------- Panneau réglages ---------- */
@@ -362,9 +366,55 @@
       d.appendChild(t);
     }
     d.appendChild(document.createTextNode(text));
+    /* Réponse de l'IA : un bouton pour la partager (ou la copier) d'un geste. */
+    if(isAi && text){
+      var acts = document.createElement("div");
+      acts.className = "acts";
+      var act = document.createElement("button");
+      act.type = "button";
+      act.className = "act";
+      act.textContent = navigator.share ? "↗ Partager" : "⧉ Copier";
+      act.setAttribute("aria-label", "Partager ou copier cette réponse");
+      act.dataset.label = act.textContent;
+      act.addEventListener("click", function(){ partagerTexte(String(text), act); });
+      acts.appendChild(act);
+      d.appendChild(acts);
+    }
     $("log").appendChild(d);
     $("log").scrollTop = $("log").scrollHeight;
     return d;
+  }
+  function copierTexte(t){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    }catch(e){}
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = t; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var bon = document.execCommand("copy");
+        document.body.removeChild(ta);
+        bon ? res() : rej(new Error("copie refusée"));
+      }catch(e){ rej(e); }
+    });
+  }
+  function partagerTexte(t, btn){
+    var base = btn.dataset.label || btn.textContent;
+    var flash = function(mot){
+      btn.textContent = mot;
+      setTimeout(function(){ btn.textContent = base; }, 2000);
+    };
+    if(navigator.share){
+      navigator.share({ title: "Mystère AI", text: t }).catch(function(e){
+        if(e && e.name === "AbortError") return;
+        copierTexte(t).then(function(){ flash("✓ Copié"); }).catch(function(){ flash("Copie impossible"); });
+      });
+      return;
+    }
+    copierTexte(t).then(function(){ flash("✓ Copié"); }).catch(function(){ flash("Copie impossible"); });
   }
   function push(role, text){
     MSGS.push({ role: role, content: text, at: Date.now() });
@@ -1152,7 +1202,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.21.1900";
+  var BUILD = "2026.12.22.1900";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
