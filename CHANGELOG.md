@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-22
+- Nouveau bouton « Partager » sous chaque réponse de Mystère AI : sur téléphone il ouvre directement le partage (WhatsApp, SMS, e-mail…), et sur ordinateur il copie la réponse pour la coller où tu veux. La réponse peut ainsi sortir de l'application et servir tout de suite.
+
 ## 2026-12-21
 - Nouveau bouton « Sauvegarder la conversation » dans les réglages : il enregistre tout l'échange dans un simple fichier texte daté, lisible sur n'importe quel téléphone ou ordinateur. Utile pour garder une copie de ses réponses, les relire plus tard ou les partager hors de l'application. Le texte est enregistré avec les accents corrects et la date de chaque message.
 
