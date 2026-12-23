@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.22.1900">
+<meta name="app-version" content="2026.12.23.1900">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -231,6 +231,7 @@
       <button class="btn" id="saveCfg">Enregistrer</button>
       <button class="btn" id="closeCfg" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Fermer</button>
       <button class="btn" id="exportChat" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Sauvegarder la conversation</button>
+      <button class="btn" id="newChat" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Nouvelle conversation (effacer)</button>
     </div>
   </div>
 </div>
@@ -1157,6 +1158,17 @@
     setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 3000);
   });
 
+  $("newChat").addEventListener("click", function(){
+    if(!MSGS.length){ alert("Aucune conversation à effacer pour le moment."); return; }
+    if(!confirm("Effacer toute la conversation et repartir à zéro ? Le fichier texte déjà sauvegardé, lui, n'est pas touché.")) return;
+    MSGS = [];
+    save();
+    $("log").innerHTML = "";
+    $("sheet").classList.add("hidden");
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    push("ai", "Salut " + (P.prenom || "") + ". Nouvelle conversation commencée : de quoi veux-tu parler ?");
+  });
+
   $("voice").addEventListener("change", function(){
     S.voiceURI = this.value; save();
     try{
@@ -1202,7 +1214,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.22.1900";
+  var BUILD = "2026.12.23.1900";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
