@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-23
+- Nouveau bouton « Nouvelle conversation » dans les réglages : après confirmation, il efface les messages pour repartir sur une base propre. Les réglages sont conservés et le fichier texte déjà sauvegardé n'est pas touché.
+
 ## 2026-12-22
 - Nouveau bouton « Partager » sous chaque réponse de Mystère AI : sur téléphone il ouvre directement le partage (WhatsApp, SMS, e-mail…), et sur ordinateur il copie la réponse pour la coller où tu veux. La réponse peut ainsi sortir de l'application et servir tout de suite.
 
