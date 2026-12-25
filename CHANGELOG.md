@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-25
+- Nouveau bouton « 📲 Installer l'application sur mon téléphone » dans les réglages : sur Android il propose directement l'installation de Mystère AI sur l'écran d'accueil ; sur iPhone il indique le geste à faire (Partager, puis « Sur l'écran d'accueil »). Une fois installée, Mystère AI s'ouvre comme une vraie application, même par un simple appui sur son icône.
+
 ## 2026-12-23
 - Nouveau bouton « Nouvelle conversation » dans les réglages : après confirmation, il efface les messages pour repartir sur une base propre. Les réglages sont conservés et le fichier texte déjà sauvegardé n'est pas touché.
 
