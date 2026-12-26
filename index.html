@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.25.2000">
+<meta name="app-version" content="2026.12.26.2000">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -380,6 +380,14 @@
       act.dataset.label = act.textContent;
       act.addEventListener("click", function(){ partagerTexte(String(text), act); });
       acts.appendChild(act);
+      /* Réponse de l'IA : un bouton pour la réécouter à voix haute, même si la lecture automatique est coupée. */
+      var actEcoute = document.createElement("button");
+      actEcoute.type = "button";
+      actEcoute.className = "act";
+      actEcoute.textContent = "🔊 Écouter";
+      actEcoute.setAttribute("aria-label", "Écouter cette réponse à voix haute");
+      actEcoute.addEventListener("click", function(){ relireTexte(String(text)); });
+      acts.appendChild(actEcoute);
       d.appendChild(acts);
     }
     $("log").appendChild(d);
@@ -496,6 +504,15 @@
     var clean = txt.replace(/[*_#]/g, "").replace(/\x60/g, "");
     if(S.ttsMode === "eleven" && S.elKey && S.elVoice){ elevenSpeak(clean); return; }
     phoneSpeak(clean);
+  }
+  /* Réécouter une réponse à la demande, même quand la lecture automatique est désactivée. */
+  function relireTexte(t){
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    if(elAudio){ elAudio.pause(); elAudio = null; }
+    var avant = speaking;
+    speaking = true;
+    try{ speak(t); }catch(e){}
+    speaking = avant;
   }
   function loadElevenVoices(){
     var sel = $("elVoice"); if(!sel) return;
@@ -1215,7 +1232,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.25.2000";
+  var BUILD = "2026.12.26.2000";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
