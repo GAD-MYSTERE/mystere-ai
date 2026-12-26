@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-26
+- Nouveau bouton « 🔊 Écouter » sous chaque réponse de Mystère AI : il relit la réponse à voix haute autant de fois que tu veux, même si le haut-parleur automatique a été coupé. Pratique si tu as loupé un passage, si tu es dans un endroit bruyant, ou pour réécouter une réponse plus tard.
+
 ## 2026-12-25
 - Nouveau bouton « 📲 Installer l'application sur mon téléphone » dans les réglages : sur Android il propose directement l'installation de Mystère AI sur l'écran d'accueil ; sur iPhone il indique le geste à faire (Partager, puis « Sur l'écran d'accueil »). Une fois installée, Mystère AI s'ouvre comme une vraie application, même par un simple appui sur son icône.
 
