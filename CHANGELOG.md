@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-28
+- Nouveau bouton « 🔄 Autre réponse » sous la dernière réponse de Mystère AI : d'un geste, il efface cette réponse et repose la même question pour en obtenir une autre, sans avoir à réécrire ton message. Pratique si la réponse est trop courte, à côté de ta question, ou si tu veux une autre idée. Il n'apparaît que sur la dernière réponse, et disparaît dès que tu écris autre chose.
+
 ## 2026-12-26
 - Nouveau bouton « 🔊 Écouter » sous chaque réponse de Mystère AI : il relit la réponse à voix haute autant de fois que tu veux, même si le haut-parleur automatique a été coupé. Pratique si tu as loupé un passage, si tu es dans un endroit bruyant, ou pour réécouter une réponse plus tard.
 
