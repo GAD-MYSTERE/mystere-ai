@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.26.2000">
+<meta name="app-version" content="2026.12.28.1955">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -344,7 +344,9 @@
     if(!MSGS.length){
       push("ai", "Salut " + (P.prenom || "") + ". Je suis Mystère AI. Tu peux me parler de tout : études, argent, travail, santé, relations, code. Écris-moi ou appuie sur le micro, et je te réponds aussi à voix haute si tu laisses le haut-parleur activé.");
     } else {
-      MSGS.forEach(function(m){ bubble(m.role === "user" ? "me" : "ai", m.content, m.role !== "user"); });
+      var dernier = null;
+      MSGS.forEach(function(m){ dernier = bubble(m.role === "user" ? "me" : "ai", m.content, m.role !== "user"); });
+      if(dernier && MSGS[MSGS.length - 1].role !== "user") marquerRegenerer(dernier);
     }
     $("input").focus();
   }
@@ -394,6 +396,45 @@
     $("log").scrollTop = $("log").scrollHeight;
     return d;
   }
+  /* ---------- Autre réponse ---------- */
+  function retirerRegenerer(){
+    var v = $("log").querySelectorAll(".act-regen");
+    for(var i=0;i<v.length;i++){ if(v[i].parentNode) v[i].parentNode.removeChild(v[i]); }
+  }
+  function estRegenerable(){
+    if(MSGS.length < 2) return false;
+    var d = MSGS[MSGS.length - 1], a = MSGS[MSGS.length - 2];
+    if(d.role !== "ai" || a.role !== "user") return false;
+    if(/^\[image créée/.test(d.content || "")) return false;
+    if(isImageRequest(a.content || "")) return false;
+    return true;
+  }
+  function marquerRegenerer(el){
+    retirerRegenerer();
+    if(!el || !estRegenerable()) return;
+    var acts = el.querySelector(".acts");
+    if(!acts) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "act act-regen";
+    b.textContent = "🔄 Autre réponse";
+    b.setAttribute("aria-label", "Demander une autre réponse à la même question");
+    b.addEventListener("click", function(){ regenerer(); });
+    acts.appendChild(b);
+  }
+  /* Efface la dernière réponse de l'IA et repose la même question pour obtenir une autre réponse. */
+  function regenerer(){
+    if(busy || !estRegenerable()) return;
+    var q = MSGS[MSGS.length - 2].content || "";
+    MSGS.pop();
+    save();
+    var log = $("log");
+    var el = log.lastElementChild;
+    if(el && el.classList && el.classList.contains("msg") && el.classList.contains("ai")) log.removeChild(el);
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    if(elAudio){ elAudio.pause(); elAudio = null; }
+    reply(q);
+  }
   function copierTexte(t){
     try{
       if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
@@ -429,8 +470,9 @@
   function push(role, text){
     MSGS.push({ role: role, content: text, at: Date.now() });
     save();
-    bubble(role === "user" ? "me" : "ai", text, role !== "user", true);
-    if(role !== "user") speak(text);
+    var el = bubble(role === "user" ? "me" : "ai", text, role !== "user", true);
+    if(role === "user"){ retirerRegenerer(); }
+    else { marquerRegenerer(el); speak(text); }
   }
 
   /* ---------- Voix ---------- */
@@ -1232,7 +1274,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.26.2000";
+  var BUILD = "2026.12.28.1955";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
