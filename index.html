@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.28.1955">
+<meta name="app-version" content="2026.12.29.2017">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -121,6 +121,9 @@
   .msg .act{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--txt);
            font:inherit;font-size:12px;line-height:1;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
   .msg .act:active{background:rgba(47,211,192,.22);border-color:var(--accent)}
+  .msg strong{font-weight:700;color:#fff}
+  .msg em{font-style:italic}
+  .msg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);padding:1px 5px;border-radius:6px}
   @keyframes pulse{50%{opacity:.65}}
 
   /* ---------- Panneau réglages ---------- */
@@ -360,7 +363,39 @@
     return c.toDataURL();
   }
 
-  /* ---------- Messages ---------- */
+  /* ---------- Mise en forme des réponses ---------- */
+  /* Les réponses de l'IA contiennent souvent du **gras**, des titres ### et des listes.
+     On les affiche proprement, uniquement avec des nœuds texte sûrs (aucun HTML injecté). */
+  function remplirInline(parent, txt){
+    var re = /\*\*([^*]+)\*\*|`([^`]+)`|\*([^*\s][^*]*?)\*/g, last = 0, m;
+    while((m = re.exec(txt))){
+      if(m.index > last) parent.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      var n;
+      if(m[1] !== undefined){ n = document.createElement("strong"); n.textContent = m[1]; }
+      else if(m[2] !== undefined){ n = document.createElement("code"); n.textContent = m[2]; }
+      else { n = document.createElement("em"); n.textContent = m[3]; }
+      parent.appendChild(n);
+      last = re.lastIndex;
+    }
+    if(last < txt.length) parent.appendChild(document.createTextNode(txt.slice(last)));
+  }
+  function remplirTexte(el, text){
+    var lignes = String(text).replace(/\r\n?/g, "\n").split("\n");
+    var frag = document.createDocumentFragment();
+    lignes.forEach(function(l, i){
+      if(i) frag.appendChild(document.createTextNode("\n"));
+      var m;
+      if((m = /^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$/.exec(l))){
+        var t = document.createElement("strong");
+        remplirInline(t, m[1]);
+        frag.appendChild(t);
+        return;
+      }
+      if((m = /^(\s*)[-*•]\s+(.*)$/.exec(l))){ l = m[1] + "• " + m[2]; }
+      remplirInline(frag, l);
+    });
+    el.appendChild(frag);
+  }
   function bubble(cls, text, isAi, tag){
     var d = document.createElement("div");
     d.className = "msg " + cls;
@@ -369,7 +404,7 @@
       t.className = "tag"; t.textContent = "MYSTÈRE AI";
       d.appendChild(t);
     }
-    d.appendChild(document.createTextNode(text));
+    if(isAi && text){ remplirTexte(d, text); } else { d.appendChild(document.createTextNode(text)); }
     /* Réponse de l'IA : un bouton pour la partager (ou la copier) d'un geste. */
     if(isAi && text){
       var acts = document.createElement("div");
@@ -1274,7 +1309,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.28.1955";
+  var BUILD = "2026.12.29.2017";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
