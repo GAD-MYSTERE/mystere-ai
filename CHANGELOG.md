@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-29
+- Les réponses de Mystère AI s'affichent maintenant proprement : le gras n'apparaît plus sous forme d'astérisques, les titres et les listes à puces sont bien mis en forme, et certains passages prennent un style de code. Quand tu copies, partages, écoutes ou sauvegardes une réponse, le texte reste intact.
+
 ## 2026-12-28
 - Nouveau bouton « 🔄 Autre réponse » sous la dernière réponse de Mystère AI : d'un geste, il efface cette réponse et repose la même question pour en obtenir une autre, sans avoir à réécrire ton message. Pratique si la réponse est trop courte, à côté de ta question, ou si tu veux une autre idée. Il n'apparaît que sur la dernière réponse, et disparaît dès que tu écris autre chose.
 
