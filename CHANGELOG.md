@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-30
+- Nouveau réglage « Taille du texte des réponses » dans le panneau ⚙️ : Normale, Grande ou Très grande. Les messages de Mystère AI s'agrandissent tout de suite, sans changer le reste de l'écran, et ton choix est gardé sur cet appareil. Pratique sur un petit téléphone ou pour lire longtemps sans fatiguer les yeux.
+
 ## 2026-12-29
 - Les réponses de Mystère AI s'affichent maintenant proprement : le gras n'apparaît plus sous forme d'astérisques, les titres et les listes à puces sont bien mis en forme, et certains passages prennent un style de code. Quand tu copies, partages, écoutes ou sauvegardes une réponse, le texte reste intact.
 
