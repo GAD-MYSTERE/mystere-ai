@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.29.2017">
+<meta name="app-version" content="2026.12.30.1955">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
   .icon-btn.on{background:rgba(47,211,192,.16);border-color:var(--accent);color:var(--accent)}
 
   #log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+  .msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:var(--msg,15px);line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
   .me{align-self:flex-end;background:var(--user);border-bottom-right-radius:6px}
   .ai{align-self:flex-start;background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:6px}
   .ai .tag{display:block;font-size:10.5px;color:var(--accent);margin-bottom:3px;letter-spacing:.4px}
@@ -231,6 +231,13 @@
         <p class="tiny" style="text-align:left">Clé gratuite sur elevenlabs.io, rubrique API Keys. Le quota gratuit couvre environ dix minutes de parole par mois.</p>
       </div>
       <p class="tiny" style="text-align:left;margin-top:12px">Clé gratuite sur <b>aistudio.google.com/apikey</b> : un compte Google suffit, aucune carte bancaire.</p>
+      <label for="textSize" style="margin-top:16px">Taille du texte des réponses</label>
+      <select id="textSize">
+        <option value="normal">Normale</option>
+        <option value="grand">Grande</option>
+        <option value="tresgrand">Très grande</option>
+      </select>
+      <p class="tiny" style="text-align:left;margin-top:8px">Le changement s'applique tout de suite et reste mémorisé sur cet appareil.</p>
       <button class="btn" id="saveCfg">Enregistrer</button>
       <button class="btn" id="closeCfg" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Fermer</button>
       <button class="btn" id="exportChat" style="background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px">Sauvegarder la conversation</button>
@@ -1185,12 +1192,19 @@
   /* ---------- Réglages ---------- */
   function providerLabel(p){ return p === "openai" ? "OpenAI" : "Google Gemini"; }
 
+  /* ---------- Taille du texte des réponses ---------- */
+  var TAILLES = { normal: "15px", grand: "17.5px", tresgrand: "20px" };
+  function appliquerTaille(v){
+    document.documentElement.style.setProperty("--msg", TAILLES[v] || TAILLES.normal);
+  }
+
   $("cfgBtn").addEventListener("click", function(){
     $("provider").value = S.provider || "gemini";
     $("key").value = S.key || "";
     $("model").value = S.model || (S.provider === "openai" ? "gpt-4o-mini" : "gemini-flash-latest");
     fillVoiceSelect();
     $("ttsMode").value = S.ttsMode || "phone";
+    $("textSize").value = TAILLES[S.textSize] ? S.textSize : "normal";
     $("elKey").value = S.elKey || "";
     $("elBox").classList.toggle("hidden", ($("ttsMode").value !== "eleven"));
     if(S.elKey) loadElevenVoices();
@@ -1212,6 +1226,10 @@
     S.ttsMode = this.value; save();
     $("elBox").classList.toggle("hidden", this.value !== "eleven");
     if(this.value === "eleven" && ($("elKey").value || S.elKey)) loadElevenVoices();
+  });
+
+  $("textSize").addEventListener("change", function(){
+    S.textSize = this.value; appliquerTaille(S.textSize); save();
   });
 
   $("elKey").addEventListener("change", function(){
@@ -1293,6 +1311,8 @@
     S.ttsMode = $("ttsMode").value;
     S.elKey = ($("elKey").value || "").trim();
     S.elVoice = $("elVoice").value;
+    S.textSize = $("textSize").value;
+    appliquerTaille(S.textSize);
     save();
     $("sheet").classList.add("hidden");
     $("hState").textContent = S.key ? "IA connectée" : "en ligne";
@@ -1301,6 +1321,7 @@
 
   /* ---------- Démarrage ---------- */
   load();
+  appliquerTaille(S.textSize);
   if(P.prenom){ openChat(); }
   else { $("signup").classList.remove("hidden"); }
   window.addEventListener("beforeunload", save);
@@ -1309,7 +1330,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.29.2017";
+  var BUILD = "2026.12.30.1955";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
