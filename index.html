@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026.12.30.1955">
+<meta name="app-version" content="2026.12.31.2000">
 <title>Mystère AI</title>
 <meta name="description" content="Mystère AI, ton assistant personnel francophone : conseils dans tous les domaines, réponses à voix haute, gratuit avec une clé Google AI Studio.">
 <meta property="og:type" content="website">
@@ -117,7 +117,7 @@
   .msg .doc{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 10px;margin-bottom:4px;font-size:13px;line-height:1.35;max-width:100%;word-break:break-word}
   .msg img.gen{display:block;width:100%;max-width:300px;border-radius:14px;margin-top:6px;border:1px solid var(--line)}
   .msg .save{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent);text-decoration:underline}
-  .msg .acts{display:flex;gap:8px;margin-top:8px}
+  .msg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .msg .act{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--txt);
            font:inherit;font-size:12px;line-height:1;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
   .msg .act:active{background:rgba(47,211,192,.22);border-color:var(--accent)}
@@ -424,6 +424,18 @@
       act.dataset.label = act.textContent;
       act.addEventListener("click", function(){ partagerTexte(String(text), act); });
       acts.appendChild(act);
+      /* Réponse de l'IA : un bouton pour copier le texte directement, pratique sur téléphone où « Partager » ouvre le menu de partage. */
+      var actCopie = document.createElement("button");
+      actCopie.type = "button";
+      actCopie.className = "act";
+      actCopie.textContent = "⧉ Copier";
+      actCopie.setAttribute("aria-label", "Copier cette réponse");
+      actCopie.addEventListener("click", function(){
+        var mot = actCopie.textContent;
+        copierTexte(String(text)).then(function(){ actCopie.textContent = "✓ Copié"; }).catch(function(){ actCopie.textContent = "Copie impossible"; });
+        setTimeout(function(){ actCopie.textContent = mot; }, 2000);
+      });
+      acts.appendChild(actCopie);
       /* Réponse de l'IA : un bouton pour la réécouter à voix haute, même si la lecture automatique est coupée. */
       var actEcoute = document.createElement("button");
       actEcoute.type = "button";
@@ -1330,7 +1342,7 @@
 
 <script>
 (function(){
-  var BUILD = "2026.12.30.1955";
+  var BUILD = "2026.12.31.2000";
   var checking = false;
   var bar = document.getElementById("updateBar");
   var btn = document.getElementById("updateNow");
