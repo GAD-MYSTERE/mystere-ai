@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## 2026-12-31
+- Nouveau bouton « ⧉ Copier » sous chaque réponse de Mystère AI, à côté de « Partager » : un geste copie le texte de la réponse dans le presse-papiers, même sur téléphone où « Partager » ouvre tout un menu. Le bouton confirme « ✓ Copié » pendant deux secondes. Les boutons passent aussi à la ligne sur les petits écrans pour rester tous accessibles.
+
 ## 2026-12-30
 - Nouveau réglage « Taille du texte des réponses » dans le panneau ⚙️ : Normale, Grande ou Très grande. Les messages de Mystère AI s'agrandissent tout de suite, sans changer le reste de l'écran, et ton choix est gardé sur cet appareil. Pratique sur un petit téléphone ou pour lire longtemps sans fatiguer les yeux.
 
